@@ -1,0 +1,304 @@
+.about-page {
+    padding-top: 90px;
+    color: #1e293b;
+    background: #ffffff;
+}
+
+.about-container {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.about-hero {
+    padding: 100px 0;
+    background:
+        linear-gradient(120deg, rgba(0, 42, 89, 0.92), rgba(0, 87, 168, 0.82)),
+        url("/img/architetto.png");
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+}
+
+.about-badge,
+.about-kicker,
+.about-heading span {
+    display: inline-flex;
+    width: fit-content;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.about-badge {
+    background: rgba(245, 184, 0, 0.18);
+    color: #facc15;
+    border: 1px solid rgba(245, 184, 0, 0.35);
+    margin-bottom: 20px;
+}
+
+.about-hero h1 {
+    max-width: 900px;
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    line-height: 1.08;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.about-hero p {
+    max-width: 760px;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: #e2e8f0;
+    margin-bottom: 32px;
+}
+
+.about-btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    background: #f5b800;
+    color: #102a43;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(245, 184, 0, 0.25);
+    transition: all 0.25s ease;
+}
+
+.about-btn-primary:hover {
+    background: #ffd447;
+    color: #102a43;
+    transform: translateY(-2px);
+}
+
+.about-intro {
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.about-intro-grid,
+.experience-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+}
+
+.about-kicker,
+.about-heading span {
+    background: rgba(0, 87, 168, 0.08);
+    color: #0057a8;
+    margin-bottom: 16px;
+}
+
+.about-intro h2,
+.about-heading h2,
+.experience-section-new h2,
+.about-cta h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.15;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 18px;
+}
+
+.about-intro p,
+.experience-section-new p,
+.about-cta p {
+    color: #64748b;
+    font-size: 1.06rem;
+    line-height: 1.75;
+}
+
+.about-values {
+    padding: 90px 0;
+    background: #f8fafc;
+}
+
+.about-heading {
+    max-width: 820px;
+    text-align: center;
+    margin: 0 auto 48px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+.value-card span {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    color: #0057a8;
+    font-weight: 900;
+    margin-bottom: 16px;
+}
+
+.value-card p {
+    color: #334155;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.team-section {
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+    justify-content: center;
+    gap: 24px;
+}
+
+.team-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+.team-card img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.team-card div {
+    padding: 26px;
+}
+
+.team-card h3 {
+    color: #0f172a;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.team-card strong {
+    display: block;
+    color: #0057a8;
+    margin-bottom: 12px;
+}
+
+.team-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.experience-section-new {
+    padding: 90px 0;
+    background: #f8fafc;
+}
+
+.clients-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+.clients-box h3 {
+    color: #0f172a;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.clients-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.clients-grid span {
+    background: #eff6ff;
+    color: #0057a8;
+    padding: 9px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.about-cta {
+    padding: 90px 0;
+    background: linear-gradient(135deg, #0057a8, #002a59);
+    color: #ffffff;
+    text-align: center;
+}
+
+.about-cta h2 {
+    color: #ffffff;
+}
+
+.about-cta p {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    color: #e2e8f0;
+}
+
+@media (max-width: 1000px) {
+
+    .about-intro-grid,
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-page {
+        padding-top: 82px;
+    }
+
+    .about-hero {
+        padding: 70px 0;
+    }
+
+    .values-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-intro,
+    .about-values,
+    .team-section,
+    .experience-section-new,
+    .about-cta {
+        padding: 64px 0;
+    }
+
+    .team-card img {
+        height: 280px;
+    }
+
+    .about-btn-primary {
+        width: 100%;
+    }
+}

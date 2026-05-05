@@ -1,0 +1,3237 @@
+﻿
+
+// === src/components\Carousel\WorkCarousel.css ===
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.slick-dots li button:before {
+    color: #0066cc;
+}
+
+.slick-prev:before,
+.slick-next:before {
+    color: #0066cc;
+}
+
+.slide {
+    position: relative;
+}
+
+.image-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.slide-image {
+    width: 100%;
+    height: 800px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+}
+
+.overlay h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.overlay p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.cta-button {
+    background-color: #0066cc;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #004c99;
+}
+
+/* ResponsivitÃ  per schermi piÃ¹ piccoli */
+@media (max-width: 768px) {
+    .overlay h2 {
+        font-size: 1.8rem;
+    }
+
+    .overlay p {
+        font-size: 1rem;
+    }
+
+    .slide {
+        height: 350px;
+        /* Riduce l'altezza del carosello su schermi piccoli */
+    }
+}
+
+@media (max-width: 480px) {
+    .overlay h2 {
+        font-size: 1.5rem;
+    }
+
+    .overlay p {
+        font-size: 0.9rem;
+    }
+
+    .slide {
+        height: 300px;
+    }
+
+    .cta-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+
+// === src/components\Carousel\WorkCarousel.jsx ===
+
+import React, { useState } from 'react';
+import Slider from 'react-slick';
+import image1 from '/img/architetto.png'
+import image2 from '/img/elmetti.png'
+import '../../main.css'
+import './WorkCarousel.css';
+
+const WorkCarousel = () => {
+    const settings = {
+        dots: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 3000,
+        arrows: true,
+        fade: true,
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: true,
+                    dots: true
+                }
+            },
+            {
+                breakpoint: 600,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    initialSlide: 1
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }
+        ]
+    };
+
+    const slidesData = [
+        {
+            id: 1,
+            image: image1,
+            title: 'Sicurezza nei Luoghi di Lavoro',
+            description: 'Garantiamo ambienti di lavoro sicuri e conformi alle normative.',
+            cta: 'Scopri di piÃ¹',
+            link: '/contatti'
+        },
+        {
+            id: 2,
+            image: image2,
+            title: 'Formazione sulla Sicurezza',
+            description: 'Corsi di formazione per migliorare la consapevolezza sulla sicurezza.',
+            cta: 'Iscriviti ora',
+            link: '/contatti'
+        },
+    ]
+
+    return (
+        <div className="slider-container">
+            <Slider {...settings}>
+                {slidesData.map(slide => (
+                    <div key={slide.id} className="slide">
+                        <div className="image-container">
+                            <img src={slide.image} alt='#' className="slide-image" />
+                        </div>
+                        <div className="overlay">
+                            <h2>{slide.title}</h2>
+                            <p>{slide.description}</p>
+                            <a href={slide.link} className="cta-button">{slide.cta}</a>
+                        </div>
+                    </div>
+                ))}
+            </Slider>
+        </div>
+    );
+}
+
+
+export default WorkCarousel;
+
+
+// === src/components\Footer\Footer.css ===
+
+.logo-footer {
+    width: 150px;
+    /* Diminuito per un design piÃ¹ bilanciato */
+}
+
+footer {
+    background-color: #f2f2f2;
+    text-align: left;
+    font-family: 'Roboto', sans-serif;
+    border-top: 2px solid #ddd;
+}
+
+.footer-content h3 {
+    color: #333;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.footer-content ul li {
+    margin-bottom: 10px;
+}
+
+.footer-content ul li a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-content ul li a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.footer-social a {
+    color: #666;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: #000;
+}
+
+.footer-social a+a {
+    margin-left: 15px;
+}
+
+.footer-social {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .footer-logo {
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-content {
+        text-align: center;
+    }
+
+    .footer-content ul li {
+        margin-bottom: 5px;
+    }
+}
+
+
+// === src/components\Footer\Footer.jsx ===
+
+import React from "react";
+import { Link } from "react-router-dom";
+import logo from '/img/mgl-consulting-logo.png'
+import './Footer.css'
+import '../../main.css'
+
+const Footer = () => {
+    return (
+        <footer className="footer">
+            <div className="container pt-0">
+                <div className="row">
+                    <div className="col-md-5 col-12 d-flex flex-column align-items-start my-5">
+                        <div className="footer-logo mb-4">
+                            <img className="logo-footer" src={logo} alt="MGL Consulting Logo" />
+                        </div>
+                        <div className="footer-social d-flex">
+                            <a href="https://www.facebook.com/profile.php?id=100057573665939" className="me-3">Facebook</a>
+                            <a href="https://www.instagram.com/mglconsultingsrls/" className="me-3">Instagram</a>
+                            <a href="#" className="me-3">Linkedin</a>
+                        </div>
+                    </div>
+                    <div className="col-md-3 col-6 my-5 footer-content">
+                        <h3>SocietÃ </h3>
+                        <ul className="list-unstyled">
+                            <li><Link to="/chi-siamo">Chi siamo</Link></li>
+                            <li><Link to="/servizi">Servizi</Link></li>
+                            <li><Link to="/contatti">Contatti</Link></li>
+                        </ul>
+                    </div>
+                    <div className="col-md-3 col-6 my-5 footer-content">
+                        <h3>Supporto</h3>
+                        <ul className="list-unstyled">
+                            <li><Link to="#">FAQ</Link></li>
+                            <li><Link to="#">Assistenza clienti</Link></li>
+                            <li><Link to="#">Politica sulla privacy</Link></li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="row">
+                    <div className="col text-center py-3">
+                        <p className="mb-0">Â© 2024 MGL Consulting. Tutti i diritti riservati.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+};
+
+export default Footer;
+
+
+// === src/components\Header\Header.css ===
+
+/* Stile per l'header personalizzato */
+.custom-header {
+    background-color: #f1f1f1;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 1000;
+}
+
+/* Stile per il logo */
+.custom-logo {
+    width: 150px;
+    height: auto;
+}
+
+/* Container per gli elementi di navigazione */
+.nav-custom-container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Stile per i link del menu */
+.nav-custom-link {
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+    padding: 8px 12px;
+}
+
+.nav-custom-link:hover,
+.nav-custom-link-active {
+    color: #007bff;
+    background-color: #f2f2f2;
+    border-radius: 5px;
+}
+
+/* Stile per l'icona del toggle menu (navbar-toggler) */
+.custom-navbar-toggler {
+    border: none;
+    outline: none;
+}
+
+/* Stile per gli spazi tra i link */
+.nav-custom-item {
+    margin-left: 20px;
+}
+
+/* ResponsivitÃ  per i dispositivi mobili */
+@media (max-width: 992px) {
+    .custom-header {
+        height: 90px;
+    }
+
+    .nav-custom-container {
+        text-align: center;
+    }
+
+    .nav-custom-item {
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+
+    .custom-navbar-toggler {
+        margin-right: 15px;
+    }
+}
+
+
+// === src/components\Header\Header.jsx ===
+
+import React from "react";
+import { Link } from 'react-router-dom';
+import './Header.css'
+import '../../main.css'
+
+const Header = () => {
+    return (
+        <header className="custom-header">
+            <nav className="navbar navbar-expand-lg mx-5">
+                <div className="container-fluid px-5 nav-custom-container">
+                    <Link className="navbar-brand" to="/">
+                        <img src="/img/mgl-consulting-logo.png" alt="Logo" className="custom-logo d-inline-block align-text-top" />
+                    </Link>
+                    <div className="ms-auto">
+                        <button className="navbar-toggler custom-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                            <span className="navbar-toggler-icon"></span>
+                        </button>
+                        <div className="collapse navbar-collapse" id="navbarNavDropdown">
+                            <ul className="navbar-nav">
+                                <li className="nav-item nav-custom-item">
+                                    <Link className="nav-link nav-custom-link" to="/corsi-professionalizzanti">Corsi Professionalizzanti</Link>
+                                </li>
+                                <li className="nav-item nav-custom-item">
+                                    <Link className="nav-link nav-custom-link" to="/corsi-sicurezza">Corsi Sicurezza</Link>
+                                </li>
+                                <li className="nav-item nav-custom-item">
+                                    <Link className="nav-link nav-custom-link" to="/eipass">EiPass</Link>
+                                </li>
+                                <li className="nav-item nav-custom-item">
+                                    <Link className="nav-link nav-custom-link" to="/servizi">Servizi</Link>
+                                </li>
+                                <li className="nav-item nav-custom-item">
+                                    <Link className="nav-link nav-custom-link" to="/chi-siamo">Chi siamo</Link>
+                                </li>
+                                <li className="nav-item nav-custom-item">
+                                    <Link className="nav-link nav-custom-link" to="/contatti">Contatti</Link>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    );
+}
+
+export default Header;
+
+
+// === src/components\Main\Main.css ===
+
+main {
+    padding-top: 100px;
+}
+
+/* Sezione generale */
+.chi-siamo {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Titolo e paragrafo */
+.chi-siamo-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.chi-siamo-header h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: #007bff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 55px;
+    border-radius: 2px;
+}
+
+.chi-siamo-header p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 30px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Centra le slide di Slick */
+.slick-slide div {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.socio img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.socio h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.socio p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.socio img:hover {
+    transform: scale(1.05);
+}
+
+
+/* Stile generale per la sezione "Servizi" */
+.services {
+    background-color: #51c0ac67;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 2.5rem;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.services h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: #007bff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    border-radius: 2px;
+}
+
+/* Lista dei servizi */
+.services-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Stile per la singola card del servizio */
+.service-item {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-item h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.service-item:nth-child(1) h3 {
+    color: #ff6347;
+    /* Tomato */
+}
+
+.service-item:nth-child(2) h3 {
+    color: #4682b4;
+    /* Steel Blue */
+}
+
+.service-item:nth-child(3) h3 {
+    color: #32cd32;
+    /* Lime Green */
+}
+.service-item:nth-child(4) h3 {
+    color: #2115ab;
+    /* Lime Green */
+}
+
+.service-item p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.service-item .cta-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.service-item .cta-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* Sezione contatti */
+.contact {
+    background-color: #f9f9f9;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+/* Stile del titolo */
+.contact h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.contact h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: #007bff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    border-radius: 2px;
+}
+
+/* Stile del paragrafo */
+.contact p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Stile del pulsante CTA */
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #007bff;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-3px);
+}
+
+/* ResponsivitÃ  per tablet */
+@media (max-width: 992px) {
+    main {
+        padding-top: 90px;
+    }
+
+    .services-list {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 colonne su tablet */
+    }
+
+    .services h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    main {
+        padding-top: 90px;
+    }
+
+    .chi-siamo-header h2 {
+        font-size: 2rem;
+    }
+
+    .chi-siamo-header p {
+        font-size: 1.1rem;
+    }
+
+    .socio img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .socio h3 {
+        font-size: 1.5rem;
+    }
+
+    .socio p {
+        font-size: 0.9rem;
+    }
+
+    .services-list {
+        grid-template-columns: 1fr;
+        /* 1 colonna su dispositivi mobili */
+    }
+
+    .services h2 {
+        font-size: 1.8rem;
+    }
+
+    .service-item {
+        padding: 20px;
+    }
+
+    .service-item h3 {
+        font-size: 1.4rem;
+    }
+
+    .service-item p {
+        font-size: 0.9rem;
+    }
+
+    .contact h2 {
+        font-size: 2rem;
+    }
+
+    .contact p {
+        font-size: 1.1rem;
+    }
+
+    .cta-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+
+
+// === src/components\Main\Main.jsx ===
+
+import React, { useEffect } from 'react';
+import { Link } from "react-router-dom";
+import WorkCarousel from "../Carousel/WorkCarousel";
+import { motion } from 'framer-motion';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import imgTitolare from '/img/titolaredellimpresa.png'
+import imgSocio from '/img/sociodellimpresa.png'
+import imgSocio2 from '/img/sociodellimpresa2.jpg'
+import './Main.css'
+import '../../main.css'
+
+const Main = () => {
+    useEffect(() => {
+        AOS.init({ duration: 1500, easing: 'ease-in-out' });
+    }, []);
+    const settings = {
+        dots: false,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 3000,
+        arrows: false
+    };
+    const services = [
+        { title: 'Valutazione dei Rischi', description: 'Analisi dettagliata dei rischi presenti nei luoghi di lavoro.' },
+        { title: 'Formazione sulla Sicurezza', description: 'Corsi di formazione per lavoratori e datori di lavoro.' },
+        { title: 'Piani di Emergenza', description: 'Elaborazione di piani di emergenza ed evacuazione.' },
+        { title: "Corsi Professionalizzanti Accreditati", description: "Formazione riconosciuta dalla Regione Basilicata per lo sviluppo professionale.", image: "/img/corsi-professionalizzanti.jpg", link: "/corsi-professionalizzanti" },
+    ];
+    const ServiceItem = ({ title, description }) => (
+        <motion.div
+            className="service-item"
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.95 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+        >
+            <h3>{title}</h3>
+            <p>{description}</p>
+        </motion.div>
+    );
+
+    return (
+        <main>
+            <WorkCarousel />
+            <div className="chi-siamo">
+                <div className="chi-siamo-header" data-aos="fade-up">
+                    <h2>Chi Siamo</h2>
+                    <p>La nostra azienda, MGL Consulting, Ã¨ leader nella consulenza sulla sicurezza nei luoghi di lavoro. Fondata nel 2016, la nostra missione Ã¨ garantire la massima sicurezza per tutti i lavoratori attraverso soluzioni innovative e personalizzate. Con anni di esperienza nel settore, ci impegniamo a fornire servizi di alta qualitÃ  per proteggere la tua azienda e i tuoi dipendenti.
+                        La nostra proposta riguarda la progettazione, organizzazione ed erogazione di corsi di formazione strutturati tenendo conto delle peculiaritÃ  dellâ€™azienda e in funzione delle specificitÃ  della cultura prevenzionale e della realtÃ Â aziendale.
+                    </p>
+                </div>
+                <Slider {...settings}>
+                    <div className="socio" data-aos="fade-right">
+                        <img src={imgTitolare} alt="Titolare" />
+                        <h3>Domenico Gisondi</h3>
+                        <p>Amministratore Unico</p>
+                        <p>Domenico Gisondi, fondatore e amministratore unico, ha oltre 20 anni di esperienza nel settore della sicurezza sul lavoro.</p>
+                    </div>
+                    <div className="socio" data-aos="fade-left">
+                        <img src={imgSocio} alt="Socio" />
+                        <h3>Grazia Matera</h3>
+                        <p>Socia</p>
+                        <p>Grazia Matera Ã¨ una socia chiave dell'azienda con una vasta esperienza nella gestione delle risorse umane e nella consulenza aziendale.</p>
+                    </div>
+                    <div className="socio" data-aos="fade-left">
+                        <img src={imgSocio2} alt="Socio" />
+                        <h3>Lucia Matera</h3>
+                        <p>Socia</p>
+                        <p>Lucia Matera Ã¨ una socia chiave dell'azienda con una vasta esperienza nella gestione delle risorse umane e nella consulenza aziendale.</p>
+                    </div>
+                </Slider>
+            </div>
+
+            <section className="services">
+                <div data-aos="fade-up" className=''>
+                    <h2>Servizi</h2>
+                    <div className="services-list" >
+                        {services.map(service => (
+                            <ServiceItem key={service.title} {...service} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" className="contact">
+                <h2>Contattaci</h2>
+                <p>Se hai domande o vuoi maggiori informazioni sui nostri servizi, non esitare a contattarci. Siamo qui per aiutarti a garantire la sicurezza nei tuoi luoghi di lavoro.</p>
+                <Link to="/contatti" className="cta-button">Vai alla pagina dei contatti</Link>
+            </section>
+        </main>
+    );
+};
+
+export default Main;
+
+
+// === src/components\MapComponent\MapComponent.jsx ===
+
+import React, { useState } from 'react';
+import { GoogleMap, useLoadScript, MarkerF } from '@react-google-maps/api';
+
+const containerStyle = {
+    width: '400px',
+    height: '400px',
+};
+
+const center = {
+    lat: 41.047505,
+    lng: 15.782228
+};
+
+const position = {
+    lat: 41.047505,
+    lng: 15.782229
+};
+
+function MapComponent() {
+    const { isLoaded } = useLoadScript({
+        googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY
+    });
+
+    return (
+        <>
+            {isLoaded ? (
+                <GoogleMap
+                    center={center}
+                    zoom={18}
+                    mapContainerStyle={containerStyle}
+                >
+                    <MarkerF position={position} />
+                </GoogleMap>
+            ) : null}
+        </>
+    );
+}
+
+export default MapComponent;
+
+
+
+// === src/data\eipass-courses.js ===
+
+const eipassCourses = [
+    {
+        title: "EIPASS 7 Moduli User",
+        slug: 'eipass-7-moduli-user',
+        description:
+            "Certificazione informatica riconosciuta per concorsi, graduatorie e CV. Include 7 moduli: IT Fundamentals, Web Browsing, Web Collaboration, IT Security, Word, Excel, Presentation.",
+        image: "/images/eipass/7moduli.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "200Â ore",
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS Standard (Accredia) DigComp 2.2",
+        slug: 'eipass-standard-digicomp-2.2',
+        description:
+            "Versione avanzata, certificata Accredia, adatta a contesti MIUR e convalidata secondo standard europei.",
+        image: "/images/eipass/standard.jpg",
+        price: "198Â â‚¬",
+        modality: "Online",
+        duration: "â€“", // non sempre specificato
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS LIM",
+        slug: 'eipass-lim',
+        description:
+            "Uso didattico della Lavagna Interattiva Multimediale, valido per formazione docenti.",
+        image: "/images/eipass/lim.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "â€“",
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS Personale ATA",
+        slug: 'eipass-personale-ata',
+        description:
+            "Certificazione specifica per personale amministrativo, tecnico e ausiliario ATA.",
+        image: "/images/eipass/ata.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "â€“",
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS CAD",
+        slug: 'eipass-cad',
+        description:
+            "Certificazione su disegno tecnico assistito CAD per professionisti e studenti.",
+        image: "/images/eipass/cad.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "â€“",
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS Cybercrimes",
+        slug: 'eipass-cybercrimes',
+        description:
+            "Corso su sicurezza informatica e tecniche di prevenzione di cybercrimini.",
+        image: "/images/eipass/cybercrimes.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "â€“",
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS Web",
+        slug: 'eipass-web',
+        description:
+            "Certificazione per competenze su sviluppo web e strumenti online.",
+        image: "/images/eipass/web.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "â€“",
+        link: "/contatti"
+    },
+    {
+        title: "EIPASS IT Security",
+        slug: 'eipass-it-security',
+        description:
+            "Focalizzato su sicurezza ICT, privacy e protezione dati.",
+        image: "/images/eipass/itsecurity.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "â€“",
+        link: "/contatti"
+    }
+];
+
+export default eipassCourses;
+
+
+
+// === src/data\safety-courses.js ===
+
+const safetyCourses = [
+    {
+        title: "Corso Carrello",
+        slug: 'corso-carrello',
+        description:
+            "Certificazione informatica riconosciuta per concorsi, graduatorie e CV. Include 7 moduli: IT Fundamentals, Web Browsing, Web Collaboration, IT Security, Word, Excel, Presentation.",
+        image: "/images/eipass/7moduli.jpg",
+        price: "da â‚¬138",
+        modality: "Online",
+        duration: "200Â ore",
+        link: "/contatti"
+    },
+    // {
+    //     title: "EIPASS Standard (Accredia) DigComp 2.2",
+    //     slug: 'eipass-standard-digicomp-2.2',
+    //     description:
+    //         "Versione avanzata, certificata Accredia, adatta a contesti MIUR e convalidata secondo standard europei.",
+    //     image: "/images/eipass/standard.jpg",
+    //     price: "198Â â‚¬",
+    //     modality: "Online",
+    //     duration: "â€“", // non sempre specificato
+    //     link: "/contatti"
+    // },
+    // {
+    //     title: "EIPASS LIM",
+    //     slug: 'eipass-lim',
+    //     description:
+    //         "Uso didattico della Lavagna Interattiva Multimediale, valido per formazione docenti.",
+    //     image: "/images/eipass/lim.jpg",
+    //     price: "da â‚¬138",
+    //     modality: "Online",
+    //     duration: "â€“",
+    //     link: "/contatti"
+    // },
+    // {
+    //     title: "EIPASS Personale ATA",
+    //     slug: 'eipass-personale-ata',
+    //     description:
+    //         "Certificazione specifica per personale amministrativo, tecnico e ausiliario ATA.",
+    //     image: "/images/eipass/ata.jpg",
+    //     price: "da â‚¬138",
+    //     modality: "Online",
+    //     duration: "â€“",
+    //     link: "/contatti"
+    // },
+    // {
+    //     title: "EIPASS CAD",
+    //     slug: 'eipass-cad',
+    //     description:
+    //         "Certificazione su disegno tecnico assistito CAD per professionisti e studenti.",
+    //     image: "/images/eipass/cad.jpg",
+    //     price: "da â‚¬138",
+    //     modality: "Online",
+    //     duration: "â€“",
+    //     link: "/contatti"
+    // },
+    // {
+    //     title: "EIPASS Cybercrimes",
+    //     slug: 'eipass-cybercrimes',
+    //     description:
+    //         "Corso su sicurezza informatica e tecniche di prevenzione di cybercrimini.",
+    //     image: "/images/eipass/cybercrimes.jpg",
+    //     price: "da â‚¬138",
+    //     modality: "Online",
+    //     duration: "â€“",
+    //     link: "/contatti"
+    // },
+    // {
+    //     title: "EIPASS Web",
+    //     slug: 'eipass-web',
+    //     description:
+    //         "Certificazione per competenze su sviluppo web e strumenti online.",
+    //     image: "/images/eipass/web.jpg",
+    //     price: "da â‚¬138",
+    //     modality: "Online",
+    //     duration: "â€“",
+    //     link: "/contatti"
+    // },
+    // {
+    //     title: "EIPASS IT Security",
+    //     slug: 'eipass-it-security',
+    //     description:
+    //         "Focalizzato su sicurezza ICT, privacy e protezione dati.",
+    //     image: "/images/eipass/itsecurity.jpg",
+    //     price: "da â‚¬138",
+    //     modality: "Online",
+    //     duration: "â€“",
+    //     link: "/contatti"
+    // }
+];
+
+export default safetyCourses;
+
+
+
+// === src/pages\About\About.jsx ===
+
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import imgTitolare from '/img/titolaredellimpresa.png'
+import imgSocio from '/img/sociodellimpresa.png'
+import imgSocio2 from '/img/sociodellimpresa2.jpg'
+import './AboutUs.css'
+
+const AboutUs = () => {
+    // Stato per la gestione dell'hover sulle card
+    const [hoveredCard, setHoveredCard] = useState(null);
+
+    return (
+        <>
+            <Header />
+            <div className="container margin-header">
+                <section>
+                    <motion.div
+                        className="mb-5"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                    >
+                        <h1 className="text-primary">La Nostra SocietÃ </h1>
+                        <p>MGL Consulting Srls Ã¨ una societÃ  specializzata in sicurezza nei luoghi di lavoro. La nostra missione Ã¨ garantire la sicurezza e il benessere dei lavoratori attraverso soluzioni innovative e personalizzate. Offriamo una gamma completa di servizi che includono valutazioni dei rischi, formazione, consulenza e implementazione di sistemi di gestione della sicurezza.</p>
+                    </motion.div>
+
+                    {/* Sezione Fondatore */}
+                    <motion.div
+                        className="mb-5"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                    >
+                        <h2 className="text-primary py-4">Fondatore</h2>
+                        <div className="row d-flex justify-content-center">
+                            <div className="col-md-6 mb-4">
+                                <motion.div
+                                    className="founder-card"
+                                    onHoverStart={() => setHoveredCard(1)}
+                                    onHoverEnd={() => setHoveredCard(null)}
+                                >
+                                    <img src={imgTitolare} className="founder-img" alt="Fondatore" />
+                                    <div className="card-body text-center">
+                                        <h3 className="card-title">Gisondi Domenico</h3>
+                                        <p className="card-text">
+                                            Responsabile del processo economico amministrativo presso MGL Consulting.
+                                        </p>
+                                        {hoveredCard === 1 && (
+                                            <motion.div
+                                                className="founder-details"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                transition={{ duration: 0.3 }}
+                                            >
+                                                <p><strong>Incarichi:</strong></p>
+                                                <p>Responsabile del processo economico amministrativo.</p>
+                                                <p>Esperienze specifiche, competenze amministrative, gestione delle finanze aziendali.</p>
+                                                <p>Ha supervisionato vari progetti di ottimizzazione dei processi economici.</p>
+                                            </motion.div>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Sezione Soci */}
+                    <motion.div
+                        className="mb-5"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.4 }}
+                    >
+                        <h2 className="text-primary py-4">Soci</h2>
+                        <div className="row d-flex justify-content-center">
+                            {/* Card Socio 1 */}
+                            <div className="col-md-4 mb-4">
+                                <motion.div
+                                    className="card h-100 founder-card"
+                                    onHoverStart={() => setHoveredCard(2)}
+                                    onHoverEnd={() => setHoveredCard(null)}
+                                >
+                                    <img src={imgSocio} className="card-img-top" alt="Socio 1" />
+                                    <div className="card-body text-center">
+                                        <h3 className="card-title">Matera Grazia</h3>
+                                        <p className="card-text">
+                                            Responsabile del processo di direzione e del processo di erogazione dei servizi formativi presso MGL Consulting.
+                                        </p>
+                                        {hoveredCard === 2 && (
+                                            <motion.div
+                                                className="founder-details"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                transition={{ duration: 0.3 }}
+                                            >
+                                                <p><strong>Incarichi:</strong></p>
+                                                <p>Responsabile del processo di direzione.</p>
+                                                <p>Responsabile del processo di erogazione dei servizi formativi.</p>
+                                            </motion.div>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            </div>
+
+
+                            {/* Card Socio 2 */}
+                            <div className="col-md-4 mb-4">
+                                <motion.div
+                                    className="card h-100 founder-card"
+                                    onHoverStart={() => setHoveredCard(3)}
+                                    onHoverEnd={() => setHoveredCard(null)}
+                                >
+                                    <img src={imgSocio2} className="card-img-top" alt="Socio 2" />
+                                    <div className="card-body text-center">
+                                        <h3 className="card-title">Matera Lucia</h3>
+                                        <p className="card-text">
+                                            Responsabile della formazione e dei processi formativi presso MGL Consulting.
+                                        </p>
+                                        {hoveredCard === 3 && (
+                                            <motion.div
+                                                className="founder-details"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                transition={{ duration: 0.3 }}
+                                            >
+                                                <p><strong>Incarichi:</strong></p>
+                                                <p>Responsabile del processo di analisi dei fabbisogni formativi.</p>
+                                                <p>Responsabile del processo di progettazione dei servizi formativi.</p>
+                                            </motion.div>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            </div>
+
+
+                            {/* Aggiungi altre card di soci se necessario */}
+                        </div>
+                    </motion.div>
+
+                    <motion.div
+                        className="mb-5 experience-section"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.6 }}
+                    >
+                        <h2 className="text-primary experience-title">Le Nostre Esperienze</h2>
+                        <p className="experience-description">
+                            Ci occupiamo di organizzare ed erogare corsi di formazione per RSPP datori di lavoro
+                            (Accordo Stato-Regioni 21/12/2011), RSPP Esterno (Accordo Stato-Regioni del 07/07/2016),
+                            Formazione per addetti antincendio, dirigenti, rappresentanti per la sicurezza, e molti altri.
+                            Le nostre competenze includono la progettazione di azioni corsuali personalizzate e la gestione
+                            della qualitÃ  inerente ai processi formativi.
+                        </p>
+
+                        <h3 className="text-secondary">Competenze Sviluppate</h3>
+                        <ul className="competence-list">
+                            <li>Progettazione di attivitÃ  di formazione in ambito sicurezza lavoro;</li>
+                            <li>Progettazione di un intervento individualizzato;</li>
+                            <li>Gestione della qualitÃ  inerente il processo.</li>
+                        </ul>
+
+                        <h3 className="text-secondary">I Nostri Clienti</h3>
+                        <p className="clients-description">Ci siamo occupati di quanto descritto sopra per le seguenti aziende ed enti:</p>
+                        <ul className="clients-list">
+                            <li>Tiberina San Nicola di Melfi (PZ)</li>
+                            <li>ISCOT ITALIA S.p.a.</li>
+                            <li>ISMAN</li>
+                            <li>Edison Next Melfi spa</li>
+                            <li>Travesud srl</li>
+                            <li>Sinergie</li>
+                            <li>Pintotecno S.r.l.</li>
+                            <li>Vistech S.r.l.</li>
+                            <li>Sabemi S.r.l.</li>
+                            <li>EUROMIT di Perella M.</li>
+                            <li>ITA Sistemi</li>
+                            <li>Tecno Costruzioni S.r.l.</li>
+                            <li>S.R. Verniciature S.r.l.</li>
+                            <li>Il Cantiniere S.r.l.</li>
+                            <li>SG S.p.a.</li>
+                            <li>Eugea Mediterranea S.p.a.</li>
+                            <li>Preziosi Food S.p.a.</li>
+                        </ul>
+                    </motion.div>
+                </section>
+            </div>
+            <Footer />
+        </>
+    );
+}
+
+export default AboutUs;
+
+
+
+// === src/pages\About\AboutUs.css ===
+
+/* Stile generale per la sezione "Chi Siamo" */
+.margin-header {
+    margin-top: 100px;
+    padding: 100px 20px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+}
+
+.text-primary {
+    color: #007bff;
+}
+
+.text-secondary {
+    color: #6c757d;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 100px;
+}
+
+.mb-5 {
+    margin-bottom: 40px;
+}
+
+/* Stile per le card dei fondatori e dei soci */
+.founder-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.founder-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Stile per l'immagine del fondatore */
+.founder-img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    max-width: 180px;
+    margin: 0 auto;
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Stile per i dettagli che appaiono al passaggio del mouse */
+.founder-details {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.founder-card:hover .founder-details {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Stile per il titolo e il testo nelle card */
+.card-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+.card-text {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Layout del grid per i soci */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Card layout individuali */
+.col {
+    flex: 1 1 calc(33.333% - 20px);
+    /* 3 card per riga */
+    min-width: 280px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-top: 90px;
+    }
+
+    .col {
+        flex: 1 1 100%;
+        /* Una card per riga su schermi piÃ¹ piccoli */
+    }
+}
+
+/* Stile per la sezione delle esperienze */
+.experience-section {
+    background-color: #f1f1f1;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.experience-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.experience-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+    text-align: justify;
+    margin-bottom: 30px;
+}
+
+.competence-list,
+.clients-list {
+    list-style-type: disc;
+    padding-left: 20px;
+    font-size: 1rem;
+    color: #555;
+}
+
+.competence-list li,
+.clients-list li {
+    margin-bottom: 10px;
+    list-style-type: none;
+}
+
+/* Stile per i titoli secondari */
+.text-secondary {
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+/* Stile per la descrizione dei clienti */
+.clients-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+
+// === src/pages\ContactUs\ContactUs.css ===
+
+/* Container del modulo di contatto */
+.contact-form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Stile generale per i titoli del modulo */
+.contact-form h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Stile per i gruppi del form */
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Stile per le etichette */
+.form-group label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Stile per gli input di testo e email */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    font-size: 1rem;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+/* Effetto al focus sugli input */
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Stile per il campo textarea */
+.form-group textarea {
+    resize: none;
+    min-height: 150px;
+}
+
+/* Stile per il pulsante di invio */
+.submit-button {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    width: 100%;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+/* Effetto hover sul pulsante */
+.submit-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Stile per il messaggio di stato (successo o errore) */
+.status-message {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #28a745;
+    /* Verde per successo */
+    text-align: center;
+}
+
+.status-message.error {
+    color: #dc3545;
+    /* Rosso per errore */
+}
+
+/* Stile per la mappa */
+.map-container {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 1000px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .contact-form-container {
+        padding: 30px 15px;
+        gap: 20px;
+    }
+
+    .submit-button {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    .contact-form h2 {
+        font-size: 1.8rem;
+    }
+
+    .map-container {
+        height: 300px;
+        /* Riduce l'altezza della mappa su schermi piÃ¹ piccoli */
+    }
+}
+
+
+// === src/pages\ContactUs\ContactUs.jsx ===
+
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import emailjs from 'emailjs-com'
+import MapComponent from '../../components/MapComponent/MapComponent';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import './ContactUs.css'
+
+const ContactUs = () => {
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        message: ''
+    });
+    const [status, setStatus] = useState('');
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({
+            ...formData,
+            [name]: value
+        });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setStatus('Invio in corso...');
+
+        const serviceID = import.meta.env.VITE_SERVICE_ID;
+        const templateID = import.meta.env.VITE_TEMPLATE_ID;
+        const userID = import.meta.env.VITE_USER_ID;
+
+        console.log('Service ID:', serviceID); // Dovrebbe stampare il tuo serviceID
+        console.log('Template ID:', templateID); // Dovrebbe stampare il tuo templateID
+        console.log('User ID:', userID); // Dovrebbe stampare il tuo userID
+
+        emailjs.send(serviceID, templateID, formData, userID)
+            .then((response) => {
+                setStatus('Messaggio inviato con successo!');
+                setFormData({ name: '', email: '', message: '' });
+            }, (error) => {
+                setStatus('Errore durante l\'invio del messaggio. Riprova piÃ¹ tardi.');
+            });
+    };
+
+    return (
+        <>
+            <Header />
+            <motion.div
+                className="contact-form-container"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+            >
+                <form className="contact-form" onSubmit={handleSubmit}>
+                    <h2>Contattaci</h2>
+                    <div className="form-group">
+                        <label htmlFor="name">Nome</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="message">Messaggio</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            value={formData.message}
+                            onChange={handleChange}
+                            rows="5"
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit" className="submit-button">Invia</button>
+                    {status && <p className="status-message">{status}</p>}
+                </form>
+                <div className='map-container'>
+                    <MapComponent />
+                </div>
+            </motion.div>
+            <Footer />
+        </>
+    )
+}
+
+export default ContactUs;
+
+
+
+// === src/pages\DetailsEipassCourses\DetailsEipassCourses.css ===
+
+
+
+// === src/pages\DetailsEipassCourses\DetailsEipassCourses.jsx ===
+
+import React, {useState} from 'react'
+import { useParams } from 'react-router-dom'
+import { sendContactRequest } from '../../service/apiCourses'
+import eipassCourses from '../../data/eipass-courses'
+import Header from '../../components/Header/Header'
+import Footer from '../../components/Footer/Footer'
+
+function DetailsEipassCourses() {
+    const { slug } = useParams()
+    const eipassCourse = eipassCourses.find(c => c.slug === slug)
+    const [form, setForm] = useState({
+        name: '',
+        surname: '',
+        email: '',
+        phone: '',
+        message: ''
+    })
+    const [msg, setMsg] = useState('')
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        try {
+            await sendContactRequest({
+                ...form,
+                course: eipassCourse.title
+            })
+
+            setMsg('Richiesta inviata con successo!');
+            setForm({ name: '', surname: '', email: '', phone: '', message: '' });
+        } catch (error) {
+            setMsg('Errore durante lâ€™invio');
+            console.error(error);
+        }
+    }
+    if (!eipassCourse) return <p>Corso non trovato</p>;
+    
+    return (
+        <>
+            <Header/>
+            <div className="container mt-5">
+                <h1>{eipassCourse.title}</h1>
+                <img src={eipassCourse.image} alt={eipassCourse.title} className="img-fluid mb-4" />
+                <p>{eipassCourse.description}</p>
+                <p><strong>Prezzo:</strong> {eipassCourse.price}</p>
+                <p><strong>ModalitÃ :</strong> {eipassCourse.modality}</p>
+                <p><strong>Durata:</strong> {eipassCourse.duration}</p>
+                <a href="/contatti" className="btn btn-primary">Richiedi informazioni</a>
+
+                <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
+                    <h3 className="text-xl font-bold">Richiedi informazioni</h3>
+
+                    <input
+                        type="text"
+                        required
+                        placeholder="Nome"
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <input
+                        type="text"
+                        required
+                        placeholder="Cognome"
+                        value={form.surname}
+                        onChange={(e) => setForm({ ...form, surname: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <input
+                        type="email"
+                        required
+                        placeholder="Email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <input
+                        type="tel"
+                        placeholder="Telefono"
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <textarea
+                        required
+                        placeholder="Messaggio"
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    ></textarea>
+
+                    <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
+                        Invia
+                    </button>
+
+                    {msg && <p className="text-sm mt-2">{msg}</p>}
+                </form>
+            </div>
+            <Footer/>
+        </>
+        );
+}
+
+export default DetailsEipassCourses
+
+
+// === src/pages\DetailsProfessionalCourses\DetailsProfessionalCourses.css ===
+
+
+
+// === src/pages\DetailsProfessionalCourses\DetailsProfessionalCourses.jsx ===
+
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { getProfessionalCoursesById } from '../../service/apiCourses'
+import { sendContactRequest } from '../../service/apiCourses'
+import Header from '../../components/Header/Header'
+import Footer from '../../components/Footer/Footer'
+import './DetailsProfessionalCourses.css'
+
+function DetailsProfessionalCourses() {
+    const {id} = useParams()
+    const [corso, setCorso] = useState(null)
+    const [form, setForm] = useState({
+        name: '',
+        surname: '',
+        email: '',
+        phone: '',
+        message: '',
+        courseId: ''
+    })
+    const [msg, setMsg] = useState('')
+
+    useEffect(() => {
+        const fetchCourse = async () => {
+            try {
+                const data = await getProfessionalCoursesById(id)
+                setCorso(data)
+            } catch (error) {
+                console.error('Errore caricamento corso:', error);
+            }
+        }
+
+        fetchCourse()
+    }, [id])
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+
+        try {
+            await sendContactRequest({
+                ...form,
+                courseId: corso._id,
+            })
+
+            setMsg('Richiesta inviata con successo!');
+            setForm({ name: '', surname: '', email: '', phone: '', message: '' });
+        } catch (error) {
+            setMsg('Errore durante lâ€™invio');
+            console.error(error);
+        }
+    }
+
+    if (!corso) return <p>Caricamento...</p>;
+
+    return (
+        <>
+            <Header/>
+            <div className='mt-5 pt-5'>
+                <h1>{corso.title}</h1>
+                <h2>{corso.subtitle}</h2>
+                <p>{corso.description}</p>
+                {/* e cosÃ¬ via... */}
+                <a
+                href={`https://wa.me/${import.meta.env.VITE_PHONE_NUMBER}?text=Salve, vorrei informazioni sul corso "${corso.title}"`}
+                target="_blank"
+                rel="noopener noreferrer">Contattaci su WhatsApp</a>
+
+                <a
+                href={`mailto:${import.meta.env.VITE_EMAIL}?subject=Info corso ${corso.title}`}
+                className="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mt-2 ml-2">Scrivici via Email</a>
+
+                <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
+                    <h3 className="text-xl font-bold">Richiedi informazioni</h3>
+
+                    <input
+                        type="text"
+                        required
+                        placeholder="Nome"
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <input
+                        type="text"
+                        required
+                        placeholder="Cognome"
+                        value={form.surname}
+                        onChange={(e) => setForm({ ...form, surname: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <input
+                        type="email"
+                        required
+                        placeholder="Email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <input
+                        type="tel"
+                        placeholder="Telefono"
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    />
+
+                    <textarea
+                        required
+                        placeholder="Messaggio"
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        className="w-full p-2 border rounded"
+                    ></textarea>
+
+                    <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
+                        Invia
+                    </button>
+
+                    {msg && <p className="text-sm mt-2">{msg}</p>}
+                </form>
+
+            </div>
+            <Footer/>
+        </>
+    )
+}
+
+export default DetailsProfessionalCourses
+
+
+// === src/pages\DetailsSafetyCourses\DetailsSafetyCourses.css ===
+
+
+
+// === src/pages\DetailsSafetyCourses\DetailsSafetyCourses.jsx ===
+
+import React, {useState} from 'react'
+import { useParams } from 'react-router-dom'
+import safetyCourses from '../../data/safety-courses'
+import { sendContactRequest } from '../../service/apiCourses'
+
+function DetailsSafetyCourses() {
+    const { slug } = useParams()
+    const safetyCourse = safetyCourses.find(c => c.slug === slug)
+    const [form, setForm] = useState({
+        name: '',
+        surname: '',
+        email: '',
+        phone: '',
+        message: ''
+    })
+    const [msg, setMsg] = useState('')
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        try {
+            await sendContactRequest({
+                ...form,
+                course: safetyCourse.title
+            })
+
+            setMsg('Richiesta inviata con successo!');
+            setForm({ name: '', surname: '', email: '', phone: '', message: '' });
+        } catch (error) {
+            setMsg('Errore durante lâ€™invio');
+            console.error(error);
+        }
+    }
+
+    if (!safetyCourse) return <p>Corso non trovato</p>;
+    return (
+        <div className="container mt-5">
+            <h1>{safetyCourse.title}</h1>
+            <img src={safetyCourse.image} alt={safetyCourse.title} className="img-fluid mb-4" />
+            <p>{safetyCourse.description}</p>
+            <p><strong>Prezzo:</strong> {safetyCourse.price}</p>
+            <p><strong>ModalitÃ :</strong> {safetyCourse.modality}</p>
+            <p><strong>Durata:</strong> {safetyCourse.duration}</p>
+            <a href="/contatti" className="btn btn-primary">Richiedi informazioni</a>
+
+            <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
+                <h3 className="text-xl font-bold">Richiedi informazioni</h3>
+
+                <input
+                    type="text"
+                    required
+                    placeholder="Nome"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="w-full p-2 border rounded"
+                />
+
+                <input
+                    type="text"
+                    required
+                    placeholder="Cognome"
+                    value={form.surname}
+                    onChange={(e) => setForm({ ...form, surname: e.target.value })}
+                    className="w-full p-2 border rounded"
+                />
+
+                <input
+                    type="email"
+                    required
+                    placeholder="Email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="w-full p-2 border rounded"
+                />
+
+                <input
+                    type="tel"
+                    placeholder="Telefono"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="w-full p-2 border rounded"
+                />
+
+                <textarea
+                    required
+                    placeholder="Messaggio"
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full p-2 border rounded"
+                ></textarea>
+
+                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
+                    Invia
+                </button>
+
+                {msg && <p className="text-sm mt-2">{msg}</p>}
+            </form>
+        </div>
+    )
+}
+
+export default DetailsSafetyCourses
+
+
+// === src/pages\EipassCourses\EipassCourses.css ===
+
+
+
+// === src/pages\EipassCourses\EipassCourses.jsx ===
+
+import React from 'react'
+import eipassCourses from '../../data/eipass-courses'
+import { Link } from 'react-router-dom'
+import Header from '../../components/Header/Header'
+import Footer from '../../components/Footer/Footer'
+
+function EipassCourses() {
+    return (
+        <>
+            <Header/>
+            <div className="container mt-5">
+                <h1>Corsi EIPASS</h1>
+                <div className="row">
+                {eipassCourses.map((c, idx) => (
+                    <div className="col-md-4 mb-4" key={idx}>
+                        <div className="card h-100">
+                            <img src={c.image} className="card-img-top" alt={c.title} />
+                            <div className="card-body d-flex flex-column">
+                            <h5 className="card-title">{c.title}</h5>
+                            <p className="card-text">{c.description}</p>
+                            <p><strong>Prezzo:</strong> {c.price}</p>
+                            <p><strong>ModalitÃ :</strong> {c.modality}</p>
+                            <Link to={`/eipass/${c.slug}`} className="btn btn-primary mt-auto">Dettagli corso</Link>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+                </div>
+            </div>
+            <Footer/>
+        </>
+    )
+}
+
+export default EipassCourses
+
+
+// === src/pages\Home\Home.jsx ===
+
+import React from 'react';
+import Header from '../../components/Header/Header';
+import Main from '../../components/Main/Main';
+import Footer from '../../components/Footer/Footer';
+
+const Home = () => {
+    return (
+        <div>
+            <Header />
+            <Main />
+            <Footer />
+        </div>
+    );
+};
+
+export default Home;
+
+
+// === src/pages\ProfessionalCourses\ProfessionalCourses.css ===
+
+.professional-courses-page {
+    background-color: #f9f9f9;
+    padding: 2rem 0;
+}
+
+.card.custom-card {
+border: 1px solid #ddd;
+border-radius: 8px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.custom-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+font-size: 1.25rem;
+font-weight: bold;
+}
+
+.custom-btn {
+background-color: #007bff;
+color: #fff;
+border: none;
+transition: background-color 0.3s ease;
+}
+
+.custom-btn:hover {
+background-color: #0056b3;
+color: #fff;
+}
+
+.container .lead {
+font-size: 1.15rem;
+color: #555;
+}
+
+.btn-group .btn {
+margin: 0 0.5rem;
+}
+  
+
+.paragraph{
+    margin-bottom: 0;
+    font-size: 14px;
+    color: gray;
+}
+
+
+// === src/pages\ProfessionalCourses\ProfessionalCourses.jsx ===
+
+import React, { useEffect, useState } from 'react';
+import './ProfessionalCourses.css';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import { getProfessionalCourses } from '../../service/apiCourses';
+import { Link } from 'react-router-dom';
+
+const ProfessionalCourses = () => {
+  const [courses, setCourses] = useState([])
+  // const [selectedCategory, setSelectedCategory] = useState('Tutti');
+
+  // Filtrare i corsi in base alla categoria selezionata
+  // const filteredCourses = selectedCategory === 'Tutti'
+  //   ? coursesData
+  //   : coursesData.filter(course => course.category === selectedCategory);
+
+    useEffect(() => {
+      getProfessionalCourses().then(setCourses).catch((err) => console.error('Errore fetch:', err))
+      console.log(courses)
+    }, [])
+  return (
+    <>
+      <Header />
+      <main className="professional-courses-page">
+        <div className="container text-center my-5">
+          <h1 className="mb-4">Corsi Professionalizzanti Accreditati</h1>
+          <p className="lead">
+            Scopri i corsi accreditati dalla Regione Basilicata per migliorare le tue competenze e favorire l'inserimento nel mondo del lavoro.
+          </p>
+        </div>
+
+        {/* Filtri per categoria */}
+        {/* <div className="container my-3 text-center">
+          <h2 className="mb-4">Filtra per Categoria</h2>
+          <div className="btn-group">
+            <button
+              className={`btn ${selectedCategory === 'Tutti' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setSelectedCategory('Tutti')}
+            >
+              Tutti
+            </button>
+            <button
+              className={`btn ${selectedCategory === 'Ambiente' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setSelectedCategory('Ambiente')}
+            >
+              Ambiente
+            </button>
+            <button
+              className={`btn ${selectedCategory === 'Amministrazione' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setSelectedCategory('Amministrazione')}
+            >
+              Amministrazione
+            </button>
+            <button
+              className={`btn ${selectedCategory === 'SanitÃ ' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setSelectedCategory('SanitÃ ')}
+            >
+              SanitÃ 
+            </button>
+            <button
+              className={`btn ${selectedCategory === 'Logistica' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setSelectedCategory('Logistica')}
+            >
+              Logistica
+            </button>
+            <button
+              className={`btn ${selectedCategory === 'Ristorazione' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setSelectedCategory('Ristorazione')}
+            >
+              Ristorazione
+            </button>
+          </div>
+        </div> */}
+
+        {/* Elenco dei corsi */}
+        <div className="container my-2">
+          <div className="row gy-2"> {/* Bootstrap `gy-4` per ridurre il gap */}
+            {Array.isArray(courses) && courses.length > 0 ? (
+              courses.map((course) => (
+                <div className="col-md-6 col-lg-3" key={course._id}>
+                  <div className="card custom-card">
+                    <div className="card-body">
+                      <img className='card-img-top' src={`${import.meta.env.VITE_API_URL}/${course.image}`} alt="" />
+                      <h5 className="card-title">{course.title}</h5>
+                      <p className="card-text">{course.description}</p>
+                      <p><strong>Durata:</strong> {course.duration}</p>
+                      <Link to={`/corsi-professionalizzanti/${course._id}`} className="btn btn-primary custom-btn">Scopri di piÃ¹</Link>
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="col-12 text-center py-5">
+                <h3>Al momento non ci sono corsi disponibili</h3>
+                <p>Torna a trovarci a breve oppure contattaci per informazioni.</p>
+              </div>
+            )}
+            <div className="col-md-6 ">
+              <a className='mx-2' href="/download/Avviso-di-selezione reSKILLING.pdf" download>Scarica l'avviso per i corsi reSkilling</a>
+              <p className='mx-2 paragraph'>Avviso pubblicato il 02/08/2025</p>
+            </div>
+            <div className="col-md-6">
+              <a className='mx-2' href="/download/Avviso-di-selezione upSKILLING.pdf" download>Scarica l'avviso per i corsi upSkilling</a>
+              <p className='mx-2 paragraph'>Avviso pubblicato il 02/08/2025</p>
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+export default ProfessionalCourses;
+
+
+// === src/pages\SafetyCourses\SafetyCourses.css ===
+
+    .safety-courses-page {
+        background-color: #f9f9f9;
+        padding: 2rem 0;
+    }
+    
+    .card.custom-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card.custom-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+    
+    .custom-btn {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        transition: background-color 0.3s ease;
+    }
+    
+    .custom-btn:hover {
+        background-color: #0056b3;
+        color: #fff;
+    }
+    
+    .container .lead {
+        font-size: 1.15rem;
+        color: #555;
+    }
+    
+
+
+// === src/pages\SafetyCourses\SafetyCourses.jsx ===
+
+import React from 'react';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import safetyCourses from '../../data/safety-courses';
+import './SafetyCourses.css';
+import { Link } from 'react-router-dom';
+
+function SafetyCourses() {
+    return (
+        <>
+        <Header />
+        <main className="safety-courses-page">
+            {/* Titolo e Introduzione */}
+            <div className="container text-center my-5">
+                <h1 className="mb-4">Corsi per la Sicurezza sul Lavoro</h1>
+                <p className="lead">
+                    Offriamo corsi di formazione dedicati alla sicurezza sul lavoro, conformi al D.Lgs 81/08, per garantire ambienti di lavoro sicuri e il rispetto delle normative.
+                </p>
+            </div>
+
+            {/* Elenco dei Corsi */}
+            <div className="container my-5">
+                <h2 className="text-center mb-4">I Nostri Corsi Principali</h2>
+                <div className="row">
+                {safetyCourses.map((c, idx) => (
+                    <div className="col-md-4 mb-4" key={idx}>
+                        <div className="card h-100">
+                            <img src={c.image} className="card-img-top" alt={c.title} />
+                            <div className="card-body d-flex flex-column">
+                            <h5 className="card-title">{c.title}</h5>
+                            <p className="card-text">{c.description}</p>
+                            <p><strong>Prezzo:</strong> {c.price}</p>
+                            <p><strong>ModalitÃ :</strong> {c.modality}</p>
+                            <Link to={`/corsi-sicurezza/${c.slug}`} className="btn btn-primary mt-auto">Dettagli corso</Link>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+                </div>
+            </div>
+
+            {/* Contattaci */}
+            <div className="container my-5 text-center">
+            <h2 className="mb-4">Hai bisogno di ulteriori informazioni?</h2>
+            <p className="lead">Contattaci per scoprire quale corso Ã¨ piÃ¹ adatto alle tue esigenze aziendali.</p>
+            <a href="/contatti" className="btn btn-outline-primary custom-btn">Contattaci</a>
+            </div>
+        </main>
+        <Footer />
+        </>
+    );
+    }
+
+    export default SafetyCourses;
+
+
+// === src/pages\Services\Services.css ===
+
+/* Container principale della pagina servizi */
+.servizi-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Titolo della sezione servizi */
+.servizi-titolo {
+    font-size: 2.5rem;
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* Introduzione ai servizi */
+.servizi-introduzione {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #555;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Card dei servizi */
+.servizi-card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.servizi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Titolo delle card */
+.servizi-card-titolo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Lista dei servizi all'interno delle card */
+.servizi-lista {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.servizi-lista li {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* Stile per il pulsante di contatto */
+.servizi-btn {
+    padding: 10px 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 50px;
+    text-transform: uppercase;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.servizi-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Layout per le card dei servizi */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.col-md-6 {
+    flex: 1 1 calc(50% - 20px);
+    /* Due card per riga */
+}
+
+@media (max-width: 768px) {
+    .col-md-6 {
+        flex: 1 1 100%;
+        /* Una card per riga su schermi piÃ¹ piccoli */
+    }
+
+    .servizi-container {
+        padding: 10px;
+    }
+
+    .servizi-titolo {
+        font-size: 2rem;
+    }
+
+    .servizi-introduzione {
+        font-size: 1.1rem;
+    }
+
+    .servizi-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}
+
+
+// === src/pages\Services\Services.jsx ===
+
+import React from 'react';
+import AOS from 'aos';
+import { motion } from 'framer-motion';
+import 'aos/dist/aos.css';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import './Services.css'
+
+const Services = () => {
+    React.useEffect(() => {
+        AOS.init({ duration: 1000 });
+    }, []);
+
+    return (
+        <div>
+            <Header />
+            <main className='container-fluid pt-5'>
+                <div className="container my-5 servizi-container">
+                    <h1 className="text-center mb-5 servizi-titolo">Servizi di MGL Consulting</h1>
+                    <p className="text-center mb-5 servizi-introduzione">
+                        MGL Consulting offre un'ampia gamma di servizi per garantire la sicurezza e la qualitÃ  nei luoghi di lavoro,
+                        assicurando la conformitÃ  alle normative vigenti e promuovendo un ambiente lavorativo sicuro e sostenibile.
+                    </p>
+                    <div className="row">
+                        <div className="col-md-5 mb-4" data-aos="fade-up">
+                            <motion.div whileHover={{ scale: 1.05 }} className="card shadow servizi-card">
+                                <div className="card-body">
+                                    <h2 className="card-title servizi-card-titolo">Consulenza sulla Sicurezza nei Luoghi di Lavoro</h2>
+                                    <ul className="servizi-lista">
+                                        <li>Implementazione di sistemi di gestione della sicurezza</li>
+                                        <li>Valutazione dei rischi per la sicurezza e la salute durante il lavoro</li>
+                                        <li>Elaborazione di piani di emergenza ed evacuazione</li>
+                                        <li>Consulenza normativa e pratiche per l'accreditamento</li>
+                                        <li>Assunzione del ruolo di coordinatore della sicurezza</li>
+                                    </ul>
+                                </div>
+                            </motion.div>
+                        </div>
+
+                        <div className="col-md-5 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <motion.div whileHover={{ scale: 1.05 }} className="card shadow servizi-card">
+                                <div className="card-body">
+                                    <h2 className="card-title servizi-card-titolo">Formazione e Aggiornamento Professionale</h2>
+                                    <ul className="servizi-lista">
+                                        <li>Corsi di formazione per lavoratori e datori di lavoro</li>
+                                        <li>Formazione specifica su attrezzature e sicurezza</li>
+                                        <li>Sviluppo e gestione di interventi formativi certificati</li>
+                                        <li>Formazione continua e aggiornamento per responsabili aziendali</li>
+                                        <li>Organizzazione di corsi di informatica e certificazioni</li>
+                                    </ul>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </div>
+
+                    <div className="text-center mt-5">
+                        <motion.a
+                            whileHover={{ scale: 1.1 }}
+                            className="btn btn-primary servizi-btn"
+                            href="/contatti"
+                        >
+                            Contattaci per maggiori informazioni
+                        </motion.a>
+                    </div>
+                </div>
+            </main>
+            <Footer />
+        </div>
+    );
+};
+
+export default Services;
+
+
+// === src/service\api.js ===
+
+import axios from "axios";
+
+const API = axios.create({
+    baseURL: `${import.meta.env.VITE_API_URL}/api`
+})
+
+export default API
+
+
+// === src/service\apiCourses.js ===
+
+import API from "./api";
+
+export const getProfessionalCourses = async () => {
+    const res = await API.get('/professional-courses')
+    return res.data
+}
+
+export const getProfessionalCoursesById = async (id) => {
+    const res = await API.get(`/professional-courses/${id}`)
+    return res.data
+}
+
+export const sendContactRequest = async (data) => {
+    const res = await API.post('/contact', data)
+    return res.data
+}
+
+
+// === src/App.jsx ===
+
+import Home from "./pages/Home/Home";
+import About from './pages/About/About'
+import ContactUs from "./pages/ContactUs/ContactUs";
+import Services from "./pages/Services/Services";
+import SafetyCourses from './pages/SafetyCourses/SafetyCourses'
+import DetailsSafetyCourses from "./pages/DetailsSafetyCourses/DetailsSafetyCourses";
+import ProfessionalCourses from './pages/ProfessionalCourses/ProfessionalCourses'
+import DetailsProfessionalCourses from "./pages/DetailsProfessionalCourses/DetailsProfessionalCourses";
+import EipassCourses from "./pages/EipassCourses/EipassCourses";
+import DetailsEipassCourses from "./pages/DetailsEipassCourses/DetailsEipassCourses";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min";
+import "slick-carousel/slick/slick.css"
+import "slick-carousel/slick/slick-theme.css";
+// index.js or App.js
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+function App() {
+  return (
+    <>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/chi-siamo" element={<About />} />
+          <Route path="/servizi" element={<Services />} />
+          <Route path="/contatti" element={<ContactUs />} />
+          <Route path="/corsi-professionalizzanti" element={<ProfessionalCourses />} />
+          <Route path="/corsi-professionalizzanti/:id" element={<DetailsProfessionalCourses />} />
+          <Route path="/corsi-sicurezza" element={<SafetyCourses />} />
+          <Route path="/corsi-sicurezza/:slug" element={<DetailsSafetyCourses/>} />
+          <Route path="/eipass" element={<EipassCourses/>} />
+          <Route path="/eipass/:slug" element={<DetailsEipassCourses/>} />
+        </Routes>
+      </Router>
+    </>
+  )
+}
+
+export default App
+
+
+// === src/main.css ===
+
+@import url('https://fonts.googleapis.com/css2?family=Lato&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Stili per le sezioni */
+section {
+    padding: 20px 20px;
+    text-align: center;
+}
+
+
+/* Stile per le card dei fondatori e dei soci */
+.founder-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.founder-img {
+    width: 55%;
+    border-radius: 49%;
+}
+
+.founder-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Titoli */
+.text-primary {
+    color: #007bff;
+}
+
+/* Margine per il contenuto */
+.margin-header {
+    margin-top: 80px;
+}
+
+
+
+
+
+.contact-preview {
+    background-color: #FFFFFF;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact-preview h2 {
+    color: #003366;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.contact-preview p {
+    color: #333333;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+.cta-button {
+    background-color: #0066cc;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #004c99;
+}
+
+.contact-page {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact-page h2 {
+    color: #003366;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.contact-page form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-page form label {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+.contact-page form input,
+.contact-page form textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+.contact-page form button {
+    padding: 10px 20px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.contact-page form button:hover {
+    background-color: #004c99;
+}
+
+.decreto-81-page {
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.decreto-81-header {
+    background-color: #004080;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.decreto-81-header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+.decreto-81-header p {
+    margin: 10px 0 0;
+    font-size: 1.2em;
+}
+
+.decreto-81-intro,
+.decreto-81-details,
+.decreto-81-resources {
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.decreto-81-intro h2,
+.decreto-81-details h2,
+.decreto-81-resources h2 {
+    color: #004080;
+    margin-bottom: 10px;
+}
+
+.decreto-81-intro p,
+.decreto-81-details p,
+.decreto-81-resources p {
+    margin-bottom: 20px;
+}
+
+.decreto-81-details ul,
+.decreto-81-resources ul {
+    list-style: none;
+    padding: 0;
+}
+
+.decreto-81-details ul li,
+.decreto-81-resources ul li {
+    background: #f9f9f9;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.decreto-81-details ul li strong {
+    color: #004080;
+}
+
+.decreto-81-resources ul li a {
+    color: #004080;
+    text-decoration: none;
+}
+
+.decreto-81-resources ul li a:hover {
+    text-decoration: underline;
+}
+
+.contact-form-container {
+    padding-top: 150px;
+    background-color: #f0f0f0;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-form-container h2 {
+    text-align: center;
+    color: #004080;
+}
+
+.contact-form {
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    /* Spazio inferiore tra l'etichetta e il campo */
+    font-weight: bold;
+    /* Testo in grassetto per l'etichetta */
+    color: #333;
+    /* Colore del testo dell'etichetta */
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    /* Larghezza completa del contenitore */
+    padding: 10px;
+    /* Spaziatura interna */
+    border: 1px solid #ccc;
+    /* Bordo grigio chiaro */
+    border-radius: 5px;
+    /* Angoli arrotondati */
+    font-size: 16px;
+    /* Dimensione del testo */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    /* Rimuove il contorno predefinito */
+    border-color: #004080;
+    /* Cambia il colore del bordo quando Ã¨ attivo */
+}
+
+.submit-button {
+    background-color: #004080;
+    /* Colore di sfondo del bottone */
+    color: #fff;
+    /* Colore del testo del bottone */
+    padding: 10px 20px;
+    /* Spaziatura interna */
+    border: none;
+    /* Rimuove il bordo */
+    border-radius: 5px;
+    /* Angoli arrotondati */
+    font-size: 16px;
+    /* Dimensione del testo */
+    cursor: pointer;
+    /* Cambia il cursore al passaggio del mouse */
+    transition: background-color 0.3s ease;
+    /* Transizione del colore di sfondo */
+}
+
+.submit-button:hover {
+    background-color: #003366;
+    /* Cambia il colore di sfondo al passaggio del mouse */
+}
+
+.status-message {
+    margin-top: 15px;
+    /* Spazio superiore */
+    font-size: 14px;
+    /* Dimensione del testo */
+    color: #333;
+    /* Colore del testo */
+}
+
+
+/* Aggiungi eventuali stili personalizzati */
+.margin-header {
+    margin-top: 150px;
+}
+
+.card {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 8px;
+}
+
+.card-img-top {
+    border-radius: 8px 8px 0 0;
+    object-fit: cover;
+}
+
+.text-primary {
+    color: #004080 !important;
+}
+
+
+/* Stile generale per la pagina dei servizi */
+.servizi-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.servizi-titolo {
+    font-size: 2.5rem;
+    color: #007bff;
+    /* Colore blu per un tono di sicurezza */
+    font-family: 'Roboto', sans-serif;
+    /* Font piÃ¹ moderno e leggibile */
+    font-weight: bold;
+}
+
+.servizi-introduzione {
+    font-size: 1.2rem;
+    color: #495057;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Stile per le card dei servizi */
+.servizi-card {
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8f9fa;
+    /* Sfondo leggero */
+    border-radius: 10px;
+    /* Aggiungi bordi arrotondati */
+}
+
+.servizi-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.servizi-card-titolo {
+    font-size: 1.75rem;
+    color: #e67e22;
+    /* Colore arancione per richiamare attenzione e sicurezza */
+    font-family: 'Roboto', sans-serif;
+    margin-bottom: 1rem;
+}
+
+.servizi-lista {
+    padding-left: 1.5rem;
+    color: #343a40;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.servizi-lista li {
+    margin-bottom: 0.75rem;
+}
+
+/* Stile per il pulsante */
+.servizi-btn {
+    background-color: #e67e22;
+    /* Colore arancione */
+    border-color: #e67e22;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.25rem;
+    font-family: 'Roboto', sans-serif;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.servizi-btn:hover {
+    background-color: #d35400;
+    /* Colore arancione piÃ¹ scuro */
+    border-color: #d35400;
+}
+
+/* Media queries per migliorare la responsivitÃ  */
+@media (max-width: 768px) {
+    .servizi-titolo {
+        font-size: 2rem;
+    }
+
+    .servizi-card-titolo {
+        font-size: 1.5rem;
+    }
+
+    .servizi-btn {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+
+[data-aos="fade-up"] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition-property: opacity, transform;
+}
+
+[data-aos="fade-up"].aos-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Stile generale per la sezione delle esperienze */
+.experience-section {
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.experience-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #007bff;
+    /* Colore blu per richiamare l'identitÃ  aziendale */
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.experience-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+/* Stile per i titoli delle sezioni */
+.text-secondary {
+    color: #555;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Stile per la lista delle competenze */
+.competence-list {
+    list-style-type: none;
+    padding-left: 20px;
+    margin-bottom: 30px;
+}
+
+.competence-list li {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Stile per la descrizione dei clienti */
+.clients-description {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Stile per la lista dei clienti */
+.clients-list {
+    list-style-type: none;
+    padding-left: 0;
+    columns: 2;
+    /* Divide la lista in due colonne per schermi larghi */
+    column-gap: 30px;
+}
+
+.clients-list li {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* ResponsivitÃ  per schermi piÃ¹ piccoli */
+@media (max-width: 768px) {
+    .experience-title {
+        font-size: 1.8rem;
+    }
+
+    .competence-list,
+    .clients-list {
+        columns: 1;
+        /* Ripristina una singola colonna per schermi piccoli */
+    }
+
+    .experience-section {
+        padding: 20px;
+    }
+}
+
+
+// === src/main.jsx ===
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './main.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
