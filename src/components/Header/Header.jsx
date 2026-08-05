@@ -1,96 +1,88 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 
+const navLinks = [
+    { to: "/servizi", label: "Sicurezza sul lavoro" },
+    { to: "/corsi-sicurezza", label: "Formazione e corsi" },
+    { to: "/eipass", label: "EIPASS" },
+    { to: "/chi-siamo", label: "Chi siamo" },
+    { to: "/contatti", label: "Contatti" },
+];
+
 const Header = () => {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const closeMenu = () => setMenuOpen(false);
+
     return (
-        <header className="site-header">
-            <nav className="navbar navbar-expand-lg site-navbar">
-                <div className="container-fluid site-nav-container">
-                    <Link className="navbar-brand site-brand" to="/">
-                        <img
-                            src="/img/mgl-consulting-logo.png"
-                            alt="MGL Consulting"
-                            className="site-logo"
-                        />
+        <header className="mgl-header">
+            <div className="mgl-header-inner">
+                <Link to="/" className="mgl-header-logo" onClick={closeMenu}>
+                    <img src="/img/mgl-consulting-logo.png" alt="MGL Consulting" />
+                </Link>
+
+                <nav className="mgl-header-nav" aria-label="Navigazione principale">
+                    {navLinks.map((link) => (
+                        <NavLink key={link.to} to={link.to} className="mgl-header-navlink">
+                            {link.label}
+                        </NavLink>
+                    ))}
+                </nav>
+
+                <div className="mgl-header-actions">
+                    <a href="tel:+390972186199" className="mgl-header-phone">
+                        <span className="mgl-header-phone-dot" aria-hidden="true"></span>
+                        0972 86199
+                    </a>
+                    <Link to="/contatti" className="mgl-header-cta">
+                        Richiedi consulenza
                     </Link>
-
-                    <button
-                        className="navbar-toggler site-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar"
-                        aria-expanded="false"
-                        aria-label="Apri menu di navigazione"
-                    >
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div className="collapse navbar-collapse site-menu" id="mainNavbar">
-                        <ul className="navbar-nav ms-auto align-items-lg-center">
-                            <li className="nav-item">
-                                <NavLink className="nav-link site-link" to="/">
-                                    Home
-                                </NavLink>
-                            </li>
-
-                            <li className="nav-item">
-                                <NavLink className="nav-link site-link" to="/servizi">
-                                    Servizi
-                                </NavLink>
-                            </li>
-
-                            <li className="nav-item dropdown">
-                                <button
-                                    className="nav-link site-link dropdown-toggle site-dropdown-btn"
-                                    type="button"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false"
-                                >
-                                    Formazione
-                                </button>
-
-                                <ul className="dropdown-menu site-dropdown">
-                                    <li>
-                                        <Link className="dropdown-item" to="/corsi-sicurezza">
-                                            Corsi Sicurezza
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link className="dropdown-item" to="/corsi-professionalizzanti">
-                                            Corsi Professionalizzanti
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link className="dropdown-item" to="/eipass">
-                                            Certificazioni EIPASS
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <li className="nav-item">
-                                <NavLink className="nav-link site-link" to="/chi-siamo">
-                                    Chi siamo
-                                </NavLink>
-                            </li>
-
-                            <li className="nav-item">
-                                <NavLink className="nav-link site-link" to="/contatti">
-                                    Contatti
-                                </NavLink>
-                            </li>
-
-                            <li className="nav-item site-cta-wrapper">
-                                <Link className="site-cta" to="/contatti">
-                                    Richiedi consulenza
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
                 </div>
-            </nav>
+
+                <button
+                    type="button"
+                    className="mgl-header-toggle"
+                    aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
+                    aria-expanded={menuOpen}
+                    aria-controls="mgl-mobile-menu"
+                    onClick={() => setMenuOpen((open) => !open)}
+                >
+                    <span className={`mgl-header-toggle-bars${menuOpen ? " is-open" : ""}`}>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+
+            <div
+                id="mgl-mobile-menu"
+                className={`mgl-header-mobile${menuOpen ? " is-open" : ""}`}
+            >
+                <nav aria-label="Navigazione mobile">
+                    {navLinks.map((link) => (
+                        <NavLink
+                            key={link.to}
+                            to={link.to}
+                            className="mgl-header-mobile-link"
+                            onClick={closeMenu}
+                        >
+                            {link.label}
+                        </NavLink>
+                    ))}
+                </nav>
+                <a
+                    href="tel:+390972186199"
+                    className="mgl-header-mobile-phone"
+                    onClick={closeMenu}
+                >
+                    <span className="mgl-header-phone-dot" aria-hidden="true"></span>
+                    0972 86199
+                </a>
+                <Link to="/contatti" className="mgl-header-mobile-cta" onClick={closeMenu}>
+                    Richiedi consulenza
+                </Link>
+            </div>
         </header>
     );
 };
