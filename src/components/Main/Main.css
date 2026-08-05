@@ -7,20 +7,6 @@
     text-align: left;
 }
 
-/* Reset global section defaults within the homepage */
-.mgl-home section {
-    padding: 0;
-    text-align: left;
-}
-
-.mgl-home a {
-    color: #14313d;
-}
-
-.mgl-home a:hover {
-    color: #c8862a;
-}
-
 @keyframes mglFadeUp {
     from {
         opacity: 0;
@@ -102,9 +88,15 @@
     text-decoration: none;
 }
 
+.mgl-arrow-link:hover,
+.mgl-hero-card-link:hover {
+    color: #c8862a;
+}
+
 /* Section shells */
 .mgl-section {
     padding: 76px 24px;
+    text-align: left;
 }
 
 .mgl-section-white {
@@ -179,6 +171,7 @@
 .mgl-hero {
     background: linear-gradient(180deg, #14313d 0%, #1c3f4c 100%);
     padding: 76px 24px 92px;
+    text-align: left;
 }
 
 .mgl-hero-grid {
@@ -289,6 +282,7 @@
     background: #fff;
     border-bottom: 1px solid #e7ddcc;
     padding: 26px 24px;
+    text-align: left;
 }
 
 .mgl-trust-grid {
@@ -545,6 +539,7 @@
 .mgl-eipass {
     background: #f4ede1;
     padding: 76px 24px;
+    text-align: left;
 }
 
 .mgl-eipass-grid {
