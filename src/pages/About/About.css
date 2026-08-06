@@ -1,6 +1,5 @@
 .about-page {
-    padding-top: 90px;
-    color: #1e293b;
+    color: var(--mgl-text);
     background: #ffffff;
 }
 
@@ -10,9 +9,9 @@
 }
 
 .about-hero {
-    padding: 100px 0;
+    padding: 96px 0;
     background:
-        linear-gradient(120deg, rgba(0, 42, 89, 0.92), rgba(0, 87, 168, 0.82)),
+        linear-gradient(120deg, rgba(20, 49, 61, 0.94), rgba(28, 63, 76, 0.86)),
         url("/img/architetto.png");
     background-size: cover;
     background-position: center;
@@ -26,32 +25,33 @@
     width: fit-content;
     padding: 8px 14px;
     border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 800;
+    font-size: 0.8rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
 }
 
 .about-badge {
-    background: rgba(245, 184, 0, 0.18);
-    color: #facc15;
-    border: 1px solid rgba(245, 184, 0, 0.35);
+    background: rgba(200, 134, 42, 0.18);
+    color: #e7b66c;
+    border: 1px solid rgba(200, 134, 42, 0.4);
     margin-bottom: 20px;
 }
 
 .about-hero h1 {
     max-width: 900px;
-    font-size: clamp(2.3rem, 5vw, 4.2rem);
-    line-height: 1.08;
-    font-weight: 800;
+    font-family: var(--mgl-serif);
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1.12;
+    font-weight: 600;
     margin-bottom: 24px;
 }
 
 .about-hero p {
     max-width: 760px;
-    font-size: 1.15rem;
-    line-height: 1.75;
-    color: #e2e8f0;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: #c3d0d4;
     margin-bottom: 32px;
 }
 
@@ -61,23 +61,22 @@
     align-items: center;
     min-height: 48px;
     padding: 13px 24px;
-    border-radius: 10px;
-    background: #f5b800;
-    color: #102a43;
-    font-weight: 800;
+    border-radius: 8px;
+    background: var(--mgl-gold);
+    color: var(--mgl-dark);
+    font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 14px 30px rgba(245, 184, 0, 0.25);
     transition: all 0.25s ease;
 }
 
 .about-btn-primary:hover {
-    background: #ffd447;
-    color: #102a43;
+    background: var(--mgl-gold-light);
+    color: var(--mgl-dark);
     transform: translateY(-2px);
 }
 
 .about-intro {
-    padding: 90px 0;
+    padding: 88px 0;
     background: #ffffff;
 }
 
@@ -90,8 +89,8 @@
 
 .about-kicker,
 .about-heading span {
-    background: rgba(0, 87, 168, 0.08);
-    color: #0057a8;
+    background: rgba(200, 134, 42, 0.12);
+    color: var(--mgl-brown);
     margin-bottom: 16px;
 }
 
@@ -99,24 +98,25 @@
 .about-heading h2,
 .experience-section-new h2,
 .about-cta h2 {
-    font-size: clamp(2rem, 3vw, 3rem);
-    line-height: 1.15;
-    font-weight: 800;
-    color: #0f172a;
+    font-family: var(--mgl-serif);
+    font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+    line-height: 1.18;
+    font-weight: 600;
+    color: var(--mgl-dark);
     margin-bottom: 18px;
 }
 
 .about-intro p,
 .experience-section-new p,
 .about-cta p {
-    color: #64748b;
-    font-size: 1.06rem;
+    color: var(--mgl-muted);
+    font-size: 1.04rem;
     line-height: 1.75;
 }
 
 .about-values {
-    padding: 90px 0;
-    background: #f8fafc;
+    padding: 88px 0;
+    background: var(--mgl-cream);
 }
 
 .about-heading {
@@ -133,10 +133,10 @@
 
 .value-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    border: 1px solid var(--mgl-border);
+    border-radius: 14px;
     padding: 26px;
-    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
 .value-card span {
@@ -146,21 +146,21 @@
     border-radius: 50%;
     align-items: center;
     justify-content: center;
-    background: #eff6ff;
-    color: #0057a8;
-    font-weight: 900;
+    background: var(--mgl-cream-2);
+    color: var(--mgl-gold);
+    font-weight: 800;
     margin-bottom: 16px;
 }
 
 .value-card p {
-    color: #334155;
+    color: var(--mgl-text);
     font-weight: 700;
     margin: 0;
     line-height: 1.5;
 }
 
 .team-section {
-    padding: 90px 0;
+    padding: 88px 0;
     background: #ffffff;
 }
 
@@ -173,10 +173,10 @@
 
 .team-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
+    border: 1px solid var(--mgl-border);
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
 .team-card img {
@@ -191,39 +191,41 @@
 }
 
 .team-card h3 {
-    color: #0f172a;
-    font-weight: 800;
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
 .team-card strong {
     display: block;
-    color: #0057a8;
+    color: var(--mgl-brown);
     margin-bottom: 12px;
 }
 
 .team-card p {
-    color: #64748b;
+    color: var(--mgl-muted);
     line-height: 1.7;
     margin: 0;
 }
 
 .experience-section-new {
-    padding: 90px 0;
-    background: #f8fafc;
+    padding: 88px 0;
+    background: var(--mgl-cream);
 }
 
 .clients-box {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 22px;
+    border: 1px solid var(--mgl-border);
+    border-radius: 16px;
     padding: 32px;
-    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
 .clients-box h3 {
-    color: #0f172a;
-    font-weight: 800;
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-weight: 600;
     margin-bottom: 22px;
 }
 
@@ -234,8 +236,8 @@
 }
 
 .clients-grid span {
-    background: #eff6ff;
-    color: #0057a8;
+    background: var(--mgl-cream-2);
+    color: var(--mgl-brown);
     padding: 9px 13px;
     border-radius: 999px;
     font-weight: 700;
@@ -243,8 +245,8 @@
 }
 
 .about-cta {
-    padding: 90px 0;
-    background: linear-gradient(135deg, #0057a8, #002a59);
+    padding: 84px 0;
+    background: linear-gradient(135deg, #14313d, #0f262f);
     color: #ffffff;
     text-align: center;
 }
@@ -256,7 +258,7 @@
 .about-cta p {
     max-width: 700px;
     margin: 0 auto 28px;
-    color: #e2e8f0;
+    color: #a9bac0;
 }
 
 @media (max-width: 1000px) {
@@ -273,12 +275,8 @@
 }
 
 @media (max-width: 768px) {
-    .about-page {
-        padding-top: 82px;
-    }
-
     .about-hero {
-        padding: 70px 0;
+        padding: 66px 0;
     }
 
     .values-grid,
@@ -291,7 +289,7 @@
     .team-section,
     .experience-section-new,
     .about-cta {
-        padding: 64px 0;
+        padding: 60px 0;
     }
 
     .team-card img {

@@ -1,5 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@400;700&display=swap');
+/* ============================================================
+   MGL Consulting — global theme base
+   Palette: institutional dark teal + gold, cream surfaces.
+   Typography: Lora (headings), Public Sans (body).
+   Fonts are loaded in index.html.
+   ============================================================ */
+
+:root {
+    --mgl-dark: #14313d;
+    --mgl-dark-2: #1c3f4c;
+    --mgl-darker: #0f262f;
+    --mgl-gold: #c8862a;
+    --mgl-gold-light: #e7b66c;
+    --mgl-brown: #8a5a24;
+    --mgl-bg: #faf7f2;
+    --mgl-cream: #f7f4ee;
+    --mgl-cream-2: #f4ede1;
+    --mgl-border: #e7ddcc;
+    --mgl-text: #2a2f31;
+    --mgl-muted: #5b6367;
+    --mgl-soft: #495057;
+    --mgl-serif: 'Lora', serif;
+    --mgl-sans: 'Public Sans', sans-serif;
+}
 
 * {
     margin: 0;
@@ -8,410 +30,273 @@
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--mgl-sans);
+    color: var(--mgl-text);
+    background: var(--mgl-bg);
 }
 
-/* Stili per le sezioni */
+/* Legacy default kept for non-home content sections */
 section {
     padding: 20px 20px;
     text-align: center;
 }
 
-
-/* Stile per le card dei fondatori e dei soci */
-.founder-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    border: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* ---------- Bootstrap theme overrides (teal / gold) ---------- */
+.btn-primary {
+    background-color: var(--mgl-dark);
+    border-color: var(--mgl-dark);
+    color: #fff;
 }
 
-.founder-img {
-    width: 55%;
-    border-radius: 49%;
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--mgl-dark-2) !important;
+    border-color: var(--mgl-dark-2) !important;
+    color: #fff !important;
 }
 
-.founder-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+.btn-outline-primary {
+    color: var(--mgl-dark);
+    border-color: var(--mgl-dark);
 }
 
-.card-img-top {
-    height: 250px;
-    object-fit: cover;
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    background-color: var(--mgl-dark) !important;
+    border-color: var(--mgl-dark) !important;
+    color: #fff !important;
 }
 
-/* Titoli */
 .text-primary {
-    color: #007bff;
+    color: var(--mgl-dark) !important;
 }
 
-/* Margine per il contenuto */
-.margin-header {
-    margin-top: 80px;
+a {
+    color: var(--mgl-dark);
 }
 
-
-
-
-
-.contact-preview {
-    background-color: #FFFFFF;
-    padding: 50px 20px;
-    text-align: center;
-}
-
-.contact-preview h2 {
-    color: #003366;
-    font-size: 2em;
-    margin-bottom: 20px;
-}
-
-.contact-preview p {
-    color: #333333;
-    font-size: 1.1em;
-    margin-bottom: 20px;
-}
-
-.cta-button {
-    background-color: #0066cc;
-    color: #ffffff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-}
-
-.cta-button:hover {
-    background-color: #004c99;
-}
-
-.contact-page {
-    padding: 50px 20px;
-    text-align: center;
-}
-
-.contact-page h2 {
-    color: #003366;
-    font-size: 2em;
-    margin-bottom: 20px;
-}
-
-.contact-page form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.contact-page form label {
-    margin: 10px 0;
-    font-size: 1.1em;
-}
-
-.contact-page form input,
-.contact-page form textarea {
-    width: 100%;
-    max-width: 400px;
-    padding: 10px;
-    margin: 5px 0;
-}
-
-.contact-page form button {
-    padding: 10px 20px;
-    background-color: #0066cc;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-size: 1.1em;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-}
-
-.contact-page form button:hover {
-    background-color: #004c99;
-}
-
-.decreto-81-page {
-    font-family: Arial, sans-serif;
-    color: #333;
-    line-height: 1.6;
-}
-
-.decreto-81-header {
-    background-color: #004080;
-    color: #fff;
-    padding: 20px 0;
-    text-align: center;
-}
-
-.decreto-81-header h1 {
-    margin: 0;
-    font-size: 2.5em;
-}
-
-.decreto-81-header p {
-    margin: 10px 0 0;
-    font-size: 1.2em;
-}
-
-.decreto-81-intro,
-.decreto-81-details,
-.decreto-81-resources {
-    margin-bottom: 40px;
-    padding: 0 20px;
-}
-
-.decreto-81-intro h2,
-.decreto-81-details h2,
-.decreto-81-resources h2 {
-    color: #004080;
-    margin-bottom: 10px;
-}
-
-.decreto-81-intro p,
-.decreto-81-details p,
-.decreto-81-resources p {
-    margin-bottom: 20px;
-}
-
-.decreto-81-details ul,
-.decreto-81-resources ul {
-    list-style: none;
-    padding: 0;
-}
-
-.decreto-81-details ul li,
-.decreto-81-resources ul li {
-    background: #f9f9f9;
-    margin-bottom: 10px;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-}
-
-.decreto-81-details ul li strong {
-    color: #004080;
-}
-
-.decreto-81-resources ul li a {
-    color: #004080;
-    text-decoration: none;
-}
-
-.decreto-81-resources ul li a:hover {
-    text-decoration: underline;
-}
-
-.contact-form-container {
-    padding-top: 150px;
-    background-color: #f0f0f0;
-    max-width: 800px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin: 0 auto;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-.contact-form-container h2 {
-    text-align: center;
-    color: #004080;
-}
-
-.contact-form {
-    padding: 20px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    margin-bottom: 5px;
-    /* Spazio inferiore tra l'etichetta e il campo */
-    font-weight: bold;
-    /* Testo in grassetto per l'etichetta */
-    color: #333;
-    /* Colore del testo dell'etichetta */
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    /* Larghezza completa del contenitore */
-    padding: 10px;
-    /* Spaziatura interna */
-    border: 1px solid #ccc;
-    /* Bordo grigio chiaro */
-    border-radius: 5px;
-    /* Angoli arrotondati */
-    font-size: 16px;
-    /* Dimensione del testo */
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    /* Rimuove il contorno predefinito */
-    border-color: #004080;
-    /* Cambia il colore del bordo quando è attivo */
-}
-
-.submit-button {
-    background-color: #004080;
-    /* Colore di sfondo del bottone */
-    color: #fff;
-    /* Colore del testo del bottone */
-    padding: 10px 20px;
-    /* Spaziatura interna */
-    border: none;
-    /* Rimuove il bordo */
-    border-radius: 5px;
-    /* Angoli arrotondati */
-    font-size: 16px;
-    /* Dimensione del testo */
-    cursor: pointer;
-    /* Cambia il cursore al passaggio del mouse */
-    transition: background-color 0.3s ease;
-    /* Transizione del colore di sfondo */
-}
-
-.submit-button:hover {
-    background-color: #003366;
-    /* Cambia il colore di sfondo al passaggio del mouse */
-}
-
-.status-message {
-    margin-top: 15px;
-    /* Spazio superiore */
-    font-size: 14px;
-    /* Dimensione del testo */
-    color: #333;
-    /* Colore del testo */
-}
-
-
-/* Aggiungi eventuali stili personalizzati */
-.margin-header {
-    margin-top: 150px;
+a:hover {
+    color: var(--mgl-gold);
 }
 
 .card {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border: none;
-    border-radius: 8px;
+    border: 1px solid var(--mgl-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
 
 .card-img-top {
-    border-radius: 8px 8px 0 0;
+    height: 220px;
     object-fit: cover;
+    border-radius: 12px 12px 0 0;
 }
 
-.text-primary {
-    color: #004080 !important;
+.card-title {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-weight: 600;
 }
 
-
-/* Stile generale per la pagina dei servizi */
-.servizi-container {
-    max-width: 1200px;
-    margin: auto;
+.card-text {
+    color: var(--mgl-soft);
 }
 
-.servizi-titolo {
-    font-size: 2.5rem;
-    color: #007bff;
-    /* Colore blu per un tono di sicurezza */
-    font-family: 'Roboto', sans-serif;
-    /* Font più moderno e leggibile */
-    font-weight: bold;
+.card-body strong {
+    color: var(--mgl-brown);
 }
 
-.servizi-introduzione {
-    font-size: 1.2rem;
-    color: #495057;
-    font-family: 'Open Sans', sans-serif;
+/* ---------- Bootstrap course-listing pages ---------- */
+.courses-page,
+.safety-courses-page,
+.professional-courses-page {
+    background: var(--mgl-bg);
+    padding: 40px 0 64px;
 }
 
-/* Stile per le card dei servizi */
-.servizi-card {
-    border: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background-color: #f8f9fa;
-    /* Sfondo leggero */
+.courses-page h1,
+.safety-courses-page h1,
+.professional-courses-page h1,
+.courses-page h2,
+.safety-courses-page h2,
+.professional-courses-page h2 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-weight: 600;
+}
+
+.container .lead {
+    font-size: 1.12rem;
+    color: var(--mgl-muted);
+}
+
+.card.custom-card {
+    border: 1px solid var(--mgl-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.custom-btn {
+    background-color: var(--mgl-dark);
+    border-color: var(--mgl-dark);
+    color: #fff;
+}
+
+.custom-btn:hover {
+    background-color: var(--mgl-dark-2);
+    color: #fff;
+}
+
+.paragraph {
+    margin-bottom: 0;
+    font-size: 14px;
+    color: var(--mgl-muted);
+}
+
+/* ---------- Course detail pages ---------- */
+.course-detail-page {
+    background: var(--mgl-bg);
+    padding: 48px 0 72px;
+}
+
+.course-detail-page .detail-inner {
+    width: min(900px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.course-detail-page h1 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.course-detail-page h2 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+}
+
+.course-detail-page h3 {
+    color: var(--mgl-dark);
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.course-detail-page p {
+    color: var(--mgl-soft);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.course-detail-page p strong {
+    color: var(--mgl-brown);
+}
+
+.course-detail-page img {
+    border-radius: 12px;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 4px;
+}
+
+.detail-actions a {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 12px 22px;
     border-radius: 10px;
-    /* Aggiungi bordi arrotondati */
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.servizi-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+.detail-actions .detail-link-primary {
+    background: var(--mgl-dark);
+    color: #fff;
 }
 
-.servizi-card-titolo {
-    font-size: 1.75rem;
-    color: #e67e22;
-    /* Colore arancione per richiamare attenzione e sicurezza */
-    font-family: 'Roboto', sans-serif;
-    margin-bottom: 1rem;
+.detail-actions .detail-link-primary:hover {
+    background: var(--mgl-dark-2);
+    color: #fff;
 }
 
-.servizi-lista {
-    padding-left: 1.5rem;
-    color: #343a40;
-    font-family: 'Open Sans', sans-serif;
+.detail-actions .detail-link-gold {
+    background: var(--mgl-gold);
+    color: var(--mgl-dark);
 }
 
-.servizi-lista li {
-    margin-bottom: 0.75rem;
+.detail-actions .detail-link-gold:hover {
+    background: var(--mgl-gold-light);
+    color: var(--mgl-dark);
 }
 
-/* Stile per il pulsante */
-.servizi-btn {
-    background-color: #e67e22;
-    /* Colore arancione */
-    border-color: #e67e22;
-    padding: 0.75rem 1.5rem;
-    font-size: 1.25rem;
-    font-family: 'Roboto', sans-serif;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+.course-detail-page form {
+    background: #fff;
+    border: 1px solid var(--mgl-border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
 
-.servizi-btn:hover {
-    background-color: #d35400;
-    /* Colore arancione più scuro */
-    border-color: #d35400;
+.course-detail-page form input,
+.course-detail-page form textarea {
+    width: 100%;
+    border: 1px solid #d8ccb4;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: var(--mgl-sans);
+    color: var(--mgl-text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Media queries per migliorare la responsività */
-@media (max-width: 768px) {
-    .servizi-titolo {
-        font-size: 2rem;
-    }
-
-    .servizi-card-titolo {
-        font-size: 1.5rem;
-    }
-
-    .servizi-btn {
-        font-size: 1rem;
-        padding: 0.5rem 1rem;
-    }
+.course-detail-page form input:focus,
+.course-detail-page form textarea:focus {
+    border-color: var(--mgl-gold);
+    box-shadow: 0 0 0 3px rgba(200, 134, 42, 0.15);
 }
 
+.course-detail-page form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
 
+.course-detail-page form button {
+    align-self: flex-start;
+    background: var(--mgl-gold);
+    color: var(--mgl-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 13px 26px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.course-detail-page form button:hover {
+    background: var(--mgl-gold-light);
+}
+
+/* ---------- AOS-style reveal (used by some pages) ---------- */
 [data-aos="fade-up"] {
     opacity: 0;
     transform: translateY(20px);
@@ -421,91 +306,4 @@ section {
 [data-aos="fade-up"].aos-animate {
     opacity: 1;
     transform: translateY(0);
-}
-
-
-/* Stile generale per la sezione delle esperienze */
-.experience-section {
-    background-color: #f9f9f9;
-    padding: 40px 20px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-.experience-title {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #007bff;
-    /* Colore blu per richiamare l'identità aziendale */
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.experience-description {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #333;
-    margin-bottom: 30px;
-    text-align: justify;
-}
-
-/* Stile per i titoli delle sezioni */
-.text-secondary {
-    color: #555;
-    font-size: 1.5rem;
-    font-weight: 500;
-    margin-bottom: 20px;
-}
-
-/* Stile per la lista delle competenze */
-.competence-list {
-    list-style-type: none;
-    padding-left: 20px;
-    margin-bottom: 30px;
-}
-
-.competence-list li {
-    font-size: 1.1rem;
-    color: #555;
-    margin-bottom: 10px;
-    line-height: 1.6;
-}
-
-/* Stile per la descrizione dei clienti */
-.clients-description {
-    font-size: 1.1rem;
-    color: #333;
-    margin-bottom: 15px;
-}
-
-/* Stile per la lista dei clienti */
-.clients-list {
-    list-style-type: none;
-    padding-left: 0;
-    columns: 2;
-    /* Divide la lista in due colonne per schermi larghi */
-    column-gap: 30px;
-}
-
-.clients-list li {
-    font-size: 1rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-/* Responsività per schermi più piccoli */
-@media (max-width: 768px) {
-    .experience-title {
-        font-size: 1.8rem;
-    }
-
-    .competence-list,
-    .clients-list {
-        columns: 1;
-        /* Ripristina una singola colonna per schermi piccoli */
-    }
-
-    .experience-section {
-        padding: 20px;
-    }
 }
