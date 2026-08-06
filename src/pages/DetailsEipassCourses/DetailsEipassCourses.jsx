@@ -37,14 +37,17 @@ function DetailsEipassCourses() {
     return (
         <>
             <Header/>
-            <div className="container mt-5">
+            <main className="course-detail-page">
+            <div className="detail-inner">
                 <h1>{eipassCourse.title}</h1>
                 <img src={eipassCourse.image} alt={eipassCourse.title} className="img-fluid mb-4" />
                 <p>{eipassCourse.description}</p>
                 <p><strong>Prezzo:</strong> {eipassCourse.price}</p>
                 <p><strong>Modalità:</strong> {eipassCourse.modality}</p>
                 <p><strong>Durata:</strong> {eipassCourse.duration}</p>
-                <a href="/contatti" className="btn btn-primary">Richiedi informazioni</a>
+                <div className="detail-actions">
+                    <a href="/contatti" className="detail-link-primary">Richiedi informazioni</a>
+                </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
                     <h3 className="text-xl font-bold">Richiedi informazioni</h3>
@@ -99,6 +102,7 @@ function DetailsEipassCourses() {
                     {msg && <p className="text-sm mt-2">{msg}</p>}
                 </form>
             </div>
+            </main>
             <Footer/>
         </>
         );

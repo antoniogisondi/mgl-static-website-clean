@@ -8,8 +8,9 @@ function EipassCourses() {
     return (
         <>
             <Header/>
-            <div className="container mt-5">
-                <h1>Corsi EIPASS</h1>
+            <main className="courses-page">
+            <div className="container">
+                <h1 className="text-center mb-4">Corsi EIPASS</h1>
                 <div className="row">
                 {eipassCourses.map((c, idx) => (
                     <div className="col-md-4 mb-4" key={idx}>
@@ -27,6 +28,7 @@ function EipassCourses() {
                 ))}
                 </div>
             </div>
+            </main>
             <Footer/>
         </>
     )

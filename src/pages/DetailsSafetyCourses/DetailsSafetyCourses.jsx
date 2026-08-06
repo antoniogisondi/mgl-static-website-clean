@@ -2,6 +2,8 @@ import React, {useState} from 'react'
 import { useParams } from 'react-router-dom'
 import safetyCourses from '../../data/safety-courses'
 import { sendContactRequest } from '../../service/apiCourses'
+import Header from '../../components/Header/Header'
+import Footer from '../../components/Footer/Footer'
 
 function DetailsSafetyCourses() {
     const { slug } = useParams()
@@ -33,14 +35,19 @@ function DetailsSafetyCourses() {
 
     if (!safetyCourse) return <p>Corso non trovato</p>;
     return (
-        <div className="container mt-5">
+        <>
+        <Header />
+        <main className="course-detail-page">
+        <div className="detail-inner">
             <h1>{safetyCourse.title}</h1>
             <img src={safetyCourse.image} alt={safetyCourse.title} className="img-fluid mb-4" />
             <p>{safetyCourse.description}</p>
             <p><strong>Prezzo:</strong> {safetyCourse.price}</p>
             <p><strong>Modalità:</strong> {safetyCourse.modality}</p>
             <p><strong>Durata:</strong> {safetyCourse.duration}</p>
-            <a href="/contatti" className="btn btn-primary">Richiedi informazioni</a>
+            <div className="detail-actions">
+                <a href="/contatti" className="detail-link-primary">Richiedi informazioni</a>
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
                 <h3 className="text-xl font-bold">Richiedi informazioni</h3>
@@ -95,6 +102,9 @@ function DetailsSafetyCourses() {
                 {msg && <p className="text-sm mt-2">{msg}</p>}
             </form>
         </div>
+        </main>
+        <Footer />
+        </>
     )
 }
 
