@@ -1,40 +1,26 @@
-import React, { useState } from 'react';
-import { GoogleMap, useLoadScript, MarkerF } from '@react-google-maps/api';
+import React from 'react';
 
-const containerStyle = {
-    width: '400px',
-    height: '400px',
-};
-
-const center = {
-    lat: 41.047505,
-    lng: 15.782228
-};
-
-const position = {
-    lat: 41.047505,
-    lng: 15.782229
-};
+/**
+ * Keyless Google Maps embed.
+ * Uses the public embed endpoint so no API key / billing account is required:
+ * the map renders immediately once deployed. Centered on the MGL Consulting
+ * head office in Lavello (PZ).
+ */
+const MGL_ADDRESS = 'MGL Consulting, Via Casalnuovo 4, 85024 Lavello PZ';
 
 function MapComponent() {
-    const { isLoaded } = useLoadScript({
-        googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY
-    });
+    const src = `https://www.google.com/maps?q=${encodeURIComponent(MGL_ADDRESS)}&z=16&output=embed`;
 
     return (
-        <>
-            {isLoaded ? (
-                <GoogleMap
-                    center={center}
-                    zoom={18}
-                    mapContainerStyle={containerStyle}
-                >
-                    <MarkerF position={position} />
-                </GoogleMap>
-            ) : null}
-        </>
+        <iframe
+            title="Sede MGL Consulting — Via Casalnuovo 4, Lavello (PZ)"
+            className="mgl-map-frame"
+            src={src}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+        />
     );
 }
 
 export default MapComponent;
-

@@ -16,6 +16,18 @@
 
 <body>
   <div id="root"></div>
+
+  <!--
+    Hidden static form so Netlify can detect the "contact" form at build time.
+    The React app (a client-rendered SPA) posts its data here via fetch.
+    Do not remove: without this, Netlify Forms will not register submissions.
+  -->
+  <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <textarea name="message"></textarea>
+  </form>
 </body>
 
 </html>

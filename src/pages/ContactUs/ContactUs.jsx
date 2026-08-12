@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import emailjs from "emailjs-com";
 import MapComponent from "../../components/MapComponent/MapComponent";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -14,6 +13,7 @@ const ContactUs = () => {
     });
 
     const [status, setStatus] = useState("");
+    const [statusType, setStatusType] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
     const handleChange = (e) => {
@@ -25,18 +25,28 @@ const ContactUs = () => {
         }));
     };
 
+    const encode = (data) =>
+        Object.keys(data)
+            .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key]))
+            .join("&");
+
     const handleSubmit = (e) => {
         e.preventDefault();
         setStatus("");
+        setStatusType("");
         setIsLoading(true);
 
-        const serviceID = import.meta.env.VITE_SERVICE_ID;
-        const templateID = import.meta.env.VITE_TEMPLATE_ID;
-        const publicKey = import.meta.env.VITE_USER_ID;
+        // Netlify Forms: submit the form data (URL-encoded) back to the site root.
+        // The hidden form declared in index.html lets Netlify detect it at build time.
+        fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: encode({ "form-name": "contact", ...formData }),
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error("Network response was not ok");
 
-        emailjs
-            .send(serviceID, templateID, formData, publicKey)
-            .then(() => {
+                setStatusType("success");
                 setStatus("Messaggio inviato con successo. Ti ricontatteremo al più presto.");
 
                 setFormData({
@@ -47,7 +57,8 @@ const ContactUs = () => {
                 });
             })
             .catch(() => {
-                setStatus("Errore durante l’invio. Riprova più tardi.");
+                setStatusType("error");
+                setStatus("Errore durante l’invio. Riprova più tardi o scrivici a info@mglconsultingsrls.it.");
             })
             .finally(() => {
                 setIsLoading(false);
@@ -106,8 +117,24 @@ const ContactUs = () => {
                             </div>
                         </div>
 
-                        <form className="contact-form-new" onSubmit={handleSubmit}>
+                        <form
+                            className="contact-form-new"
+                            name="contact"
+                            method="POST"
+                            data-netlify="true"
+                            data-netlify-honeypot="bot-field"
+                            onSubmit={handleSubmit}
+                        >
                             <h2>Invia una richiesta</h2>
+
+                            {/* Netlify: form identifier + honeypot anti-spam */}
+                            <input type="hidden" name="form-name" value="contact" />
+                            <p className="contact-hp">
+                                <label>
+                                    Non compilare questo campo:{" "}
+                                    <input name="bot-field" onChange={handleChange} />
+                                </label>
+                            </p>
 
                             <div className="form-group-new">
                                 <label htmlFor="name">Nome e cognome</label>
@@ -166,7 +193,9 @@ const ContactUs = () => {
                                 {isLoading ? "Invio in corso..." : "Invia richiesta"}
                             </button>
 
-                            {status && <p className="contact-status">{status}</p>}
+                            {status && (
+                                <p className={`contact-status contact-status--${statusType}`}>{status}</p>
+                            )}
                         </form>
                     </div>
                 </section>
