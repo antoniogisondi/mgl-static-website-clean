@@ -1,111 +1,140 @@
-import React, {useState} from 'react'
-import { useParams } from 'react-router-dom'
-import { sendContactRequest } from '../../service/apiCourses'
-import eipassCourses from '../../data/eipass-courses'
-import Header from '../../components/Header/Header'
-import Footer from '../../components/Footer/Footer'
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
+import eipassCourses from '../../data/eipass-courses';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import '../CourseDetail.css';
 
 function DetailsEipassCourses() {
-    const { slug } = useParams()
-    const eipassCourse = eipassCourses.find(c => c.slug === slug)
-    const [form, setForm] = useState({
-        name: '',
-        surname: '',
-        email: '',
-        phone: '',
-        message: ''
-    })
-    const [msg, setMsg] = useState('')
+    const { slug } = useParams();
+    const course = eipassCourses.find((c) => c.slug === slug);
 
-    const handleSubmit = async (e) => {
-        e.preventDefault()
-        try {
-            await sendContactRequest({
-                ...form,
-                course: eipassCourse.title
-            })
-
-            setMsg('Richiesta inviata con successo!');
-            setForm({ name: '', surname: '', email: '', phone: '', message: '' });
-        } catch (error) {
-            setMsg('Errore durante l’invio');
-            console.error(error);
-        }
+    if (!course) {
+        return (
+            <>
+                <Header />
+                <main className="cdetail-page">
+                    <div className="cdetail-wrap cdetail-status">
+                        <h1>Corso non trovato</h1>
+                        <p>La certificazione che cerchi non è disponibile o è stata spostata.</p>
+                        <Link to="/eipass" className="cdetail-btn cdetail-btn-primary">
+                            Torna ai corsi EIPASS
+                        </Link>
+                    </div>
+                </main>
+                <Footer />
+            </>
+        );
     }
-    if (!eipassCourse) return <p>Corso non trovato</p>;
-    
+
+    const mailto = `mailto:info@mglconsultingsrls.it?subject=${encodeURIComponent(
+        `Informazioni corso: ${course.title}`
+    )}`;
+    const showDuration = course.duration && course.duration !== '–';
+
     return (
         <>
-            <Header/>
-            <main className="course-detail-page">
-            <div className="detail-inner">
-                <h1>{eipassCourse.title}</h1>
-                <img src={eipassCourse.image} alt={eipassCourse.title} className="img-fluid mb-4" />
-                <p>{eipassCourse.description}</p>
-                <p><strong>Prezzo:</strong> {eipassCourse.price}</p>
-                <p><strong>Modalità:</strong> {eipassCourse.modality}</p>
-                <p><strong>Durata:</strong> {eipassCourse.duration}</p>
-                <div className="detail-actions">
-                    <a href="/contatti" className="detail-link-primary">Richiedi informazioni</a>
-                </div>
+            <Header />
+            <main className="cdetail-page">
+                <section className="cdetail-hero">
+                    <div className="cdetail-wrap">
+                        <Link to="/eipass" className="cdetail-back">
+                            ← Corsi EIPASS
+                        </Link>
+                        <span className="cdetail-badge">Certificazione EIPASS</span>
+                        <h1>{course.title}</h1>
+                        <p className="cdetail-subtitle">{course.description}</p>
+                        <div className="cdetail-hero-meta">
+                            {course.modality && <span>💻 {course.modality}</span>}
+                            {showDuration && <span>⏱️ {course.duration}</span>}
+                        </div>
+                    </div>
+                </section>
 
-                <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
-                    <h3 className="text-xl font-bold">Richiedi informazioni</h3>
+                <section className="cdetail-body">
+                    <div className="cdetail-wrap cdetail-grid">
+                        <div className="cdetail-main">
+                            <figure className="cdetail-figure">
+                                <img
+                                    src={course.image}
+                                    alt={course.title}
+                                    onError={(e) => {
+                                        if (!e.target.dataset.fallback) {
+                                            e.target.dataset.fallback = '1';
+                                            e.target.src = '/img/mgl-consulting-logo.png';
+                                        }
+                                    }}
+                                />
+                            </figure>
 
-                    <input
-                        type="text"
-                        required
-                        placeholder="Nome"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
+                            {course.objectives && (
+                                <div className="cdetail-block">
+                                    <h2>Obiettivi della certificazione</h2>
+                                    <p>{course.objectives}</p>
+                                </div>
+                            )}
 
-                    <input
-                        type="text"
-                        required
-                        placeholder="Cognome"
-                        value={form.surname}
-                        onChange={(e) => setForm({ ...form, surname: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
+                            {course.target && (
+                                <div className="cdetail-block">
+                                    <h2>A chi è rivolto</h2>
+                                    <p>{course.target}</p>
+                                </div>
+                            )}
 
-                    <input
-                        type="email"
-                        required
-                        placeholder="Email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
+                            {Array.isArray(course.program) && course.program.length > 0 && (
+                                <div className="cdetail-block">
+                                    <h2>Moduli e contenuti</h2>
+                                    <ul className="cdetail-program">
+                                        {course.program.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
 
-                    <input
-                        type="tel"
-                        placeholder="Telefono"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
-
-                    <textarea
-                        required
-                        placeholder="Messaggio"
-                        value={form.message}
-                        onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    ></textarea>
-
-                    <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
-                        Invia
-                    </button>
-
-                    {msg && <p className="text-sm mt-2">{msg}</p>}
-                </form>
-            </div>
+                        <aside className="cdetail-aside">
+                            {course.price && (
+                                <>
+                                    <div className="cdetail-price">{course.price}</div>
+                                    <span className="cdetail-price-label">Prezzo indicativo</span>
+                                </>
+                            )}
+                            <ul className="cdetail-specs">
+                                {showDuration && (
+                                    <li>
+                                        <span>Durata</span>
+                                        <span>{course.duration}</span>
+                                    </li>
+                                )}
+                                {course.modality && (
+                                    <li>
+                                        <span>Modalità</span>
+                                        <span>{course.modality}</span>
+                                    </li>
+                                )}
+                            </ul>
+                            <div className="cdetail-actions">
+                                <Link to="/contatti" className="cdetail-btn cdetail-btn-primary">
+                                    Iscriviti / Richiedi info
+                                </Link>
+                                <a href={mailto} className="cdetail-btn cdetail-btn-outline">
+                                    Scrivici via email
+                                </a>
+                                <a href="tel:+39097286199" className="cdetail-btn cdetail-btn-outline">
+                                    📞 Chiamaci
+                                </a>
+                            </div>
+                            <p className="cdetail-aside-note">
+                                Ti ricontattiamo con costi, sedi d'esame e modalità di iscrizione.
+                            </p>
+                        </aside>
+                    </div>
+                </section>
             </main>
-            <Footer/>
+            <Footer />
         </>
-        );
+    );
 }
 
-export default DetailsEipassCourses
+export default DetailsEipassCourses;

@@ -1,135 +1,186 @@
-import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { getProfessionalCoursesById } from '../../service/apiCourses'
-import { sendContactRequest } from '../../service/apiCourses'
-import Header from '../../components/Header/Header'
-import Footer from '../../components/Footer/Footer'
-import './DetailsProfessionalCourses.css'
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getProfessionalCoursesById } from '../../service/apiCourses';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import '../CourseDetail.css';
+import './DetailsProfessionalCourses.css';
 
 function DetailsProfessionalCourses() {
-    const {id} = useParams()
-    const [corso, setCorso] = useState(null)
-    const [form, setForm] = useState({
-        name: '',
-        surname: '',
-        email: '',
-        phone: '',
-        message: '',
-        courseId: ''
-    })
-    const [msg, setMsg] = useState('')
+    const { id } = useParams();
+    const [corso, setCorso] = useState(null);
+    const [state, setState] = useState('loading'); // loading | ready | error
 
     useEffect(() => {
-        const fetchCourse = async () => {
-            try {
-                const data = await getProfessionalCoursesById(id)
-                setCorso(data)
-            } catch (error) {
-                console.error('Errore caricamento corso:', error);
-            }
-        }
-
-        fetchCourse()
-    }, [id])
-
-    const handleSubmit = async (e) => {
-        e.preventDefault()
-
-        try {
-            await sendContactRequest({
-                ...form,
-                courseId: corso._id,
+        let active = true;
+        getProfessionalCoursesById(id)
+            .then((data) => {
+                if (!active) return;
+                setCorso(data);
+                setState('ready');
             })
+            .catch((error) => {
+                console.error('Errore caricamento corso:', error);
+                if (active) setState('error');
+            });
+        return () => {
+            active = false;
+        };
+    }, [id]);
 
-            setMsg('Richiesta inviata con successo!');
-            setForm({ name: '', surname: '', email: '', phone: '', message: '' });
-        } catch (error) {
-            setMsg('Errore durante l’invio');
-            console.error(error);
-        }
+    if (state === 'loading') {
+        return (
+            <>
+                <Header />
+                <main className="cdetail-page">
+                    <div className="cdetail-wrap cdetail-status">
+                        <h1>Caricamento…</h1>
+                        <p>Stiamo recuperando le informazioni sul corso.</p>
+                    </div>
+                </main>
+                <Footer />
+            </>
+        );
     }
 
-    if (!corso) return <p>Caricamento...</p>;
+    if (state === 'error' || !corso) {
+        return (
+            <>
+                <Header />
+                <main className="cdetail-page">
+                    <div className="cdetail-wrap cdetail-status">
+                        <h1>Corso non disponibile</h1>
+                        <p>
+                            Non è stato possibile caricare questo corso. Riprova più tardi o
+                            contattaci per informazioni.
+                        </p>
+                        <Link
+                            to="/corsi-professionalizzanti"
+                            className="cdetail-btn cdetail-btn-primary"
+                        >
+                            Torna ai corsi
+                        </Link>
+                    </div>
+                </main>
+                <Footer />
+            </>
+        );
+    }
+
+    const mailto = `mailto:info@mglconsultingsrls.it?subject=${encodeURIComponent(
+        `Informazioni corso: ${corso.title || ''}`
+    )}`;
+    const whatsappNumber = import.meta.env.VITE_PHONE_NUMBER;
+    const program = Array.isArray(corso.program) ? corso.program : [];
 
     return (
         <>
-            <Header/>
-            <main className="course-detail-page">
-            <div className="detail-inner">
-                <h1>{corso.title}</h1>
-                <h2>{corso.subtitle}</h2>
-                <p>{corso.description}</p>
-                {/* e così via... */}
-                <div className="detail-actions">
-                    <a
-                    href={`https://wa.me/${import.meta.env.VITE_PHONE_NUMBER}?text=Salve, vorrei informazioni sul corso "${corso.title}"`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="detail-link-gold">Contattaci su WhatsApp</a>
+            <Header />
+            <main className="cdetail-page">
+                <section className="cdetail-hero">
+                    <div className="cdetail-wrap">
+                        <Link to="/corsi-professionalizzanti" className="cdetail-back">
+                            ← Corsi professionalizzanti
+                        </Link>
+                        <span className="cdetail-badge">Corso accreditato</span>
+                        <h1>{corso.title}</h1>
+                        {corso.subtitle && <p className="cdetail-subtitle">{corso.subtitle}</p>}
+                        <div className="cdetail-hero-meta">
+                            {corso.duration && <span>⏱️ {corso.duration}</span>}
+                            {corso.modality && <span>🎓 {corso.modality}</span>}
+                        </div>
+                    </div>
+                </section>
 
-                    <a
-                    href={`mailto:${import.meta.env.VITE_EMAIL}?subject=Info corso ${corso.title}`}
-                    className="detail-link-primary">Scrivici via Email</a>
-                </div>
+                <section className="cdetail-body">
+                    <div className="cdetail-wrap cdetail-grid">
+                        <div className="cdetail-main">
+                            {corso.image && (
+                                <figure className="cdetail-figure">
+                                    <img
+                                        src={`${import.meta.env.VITE_API_URL}/${corso.image}`}
+                                        alt={corso.title}
+                                        onError={(e) => {
+                                            if (!e.target.dataset.fallback) {
+                                                e.target.dataset.fallback = '1';
+                                                e.target.src = '/img/mgl-consulting-logo.png';
+                                            }
+                                        }}
+                                    />
+                                </figure>
+                            )}
 
-                <form onSubmit={handleSubmit} className="space-y-4 mt-8 bg-gray-100 p-4 rounded">
-                    <h3 className="text-xl font-bold">Richiedi informazioni</h3>
+                            {corso.description && (
+                                <div className="cdetail-block">
+                                    <h2>Descrizione del corso</h2>
+                                    <p>{corso.description}</p>
+                                </div>
+                            )}
 
-                    <input
-                        type="text"
-                        required
-                        placeholder="Nome"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
+                            {program.length > 0 && (
+                                <div className="cdetail-block">
+                                    <h2>Programma del corso</h2>
+                                    <ul className="cdetail-program">
+                                        {program.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
 
-                    <input
-                        type="text"
-                        required
-                        placeholder="Cognome"
-                        value={form.surname}
-                        onChange={(e) => setForm({ ...form, surname: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
-
-                    <input
-                        type="email"
-                        required
-                        placeholder="Email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
-
-                    <input
-                        type="tel"
-                        placeholder="Telefono"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    />
-
-                    <textarea
-                        required
-                        placeholder="Messaggio"
-                        value={form.message}
-                        onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        className="w-full p-2 border rounded"
-                    ></textarea>
-
-                    <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
-                        Invia
-                    </button>
-
-                    {msg && <p className="text-sm mt-2">{msg}</p>}
-                </form>
-
-            </div>
+                        <aside className="cdetail-aside">
+                            {corso.price && (
+                                <>
+                                    <div className="cdetail-price">{corso.price}</div>
+                                    <span className="cdetail-price-label">Prezzo indicativo</span>
+                                </>
+                            )}
+                            <ul className="cdetail-specs">
+                                {corso.duration && (
+                                    <li>
+                                        <span>Durata</span>
+                                        <span>{corso.duration}</span>
+                                    </li>
+                                )}
+                                {corso.modality && (
+                                    <li>
+                                        <span>Modalità</span>
+                                        <span>{corso.modality}</span>
+                                    </li>
+                                )}
+                            </ul>
+                            <div className="cdetail-actions">
+                                <Link to="/contatti" className="cdetail-btn cdetail-btn-primary">
+                                    Candidati / Richiedi info
+                                </Link>
+                                {whatsappNumber && (
+                                    <a
+                                        href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                                            `Salve, vorrei informazioni sul corso "${corso.title}"`
+                                        )}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="cdetail-btn cdetail-btn-outline"
+                                    >
+                                        💬 Scrivici su WhatsApp
+                                    </a>
+                                )}
+                                <a href={mailto} className="cdetail-btn cdetail-btn-outline">
+                                    Scrivici via email
+                                </a>
+                            </div>
+                            <p className="cdetail-aside-note">
+                                Verifichiamo insieme i requisiti di accesso e ti supportiamo nella
+                                candidatura.
+                            </p>
+                        </aside>
+                    </div>
+                </section>
             </main>
-            <Footer/>
+            <Footer />
         </>
-    )
+    );
 }
 
-export default DetailsProfessionalCourses
+export default DetailsProfessionalCourses;

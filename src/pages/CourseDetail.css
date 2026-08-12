@@ -1,0 +1,307 @@
+/* ============================================================
+   Shared design for course DETAIL pages
+   (Safety, Professional, EIPASS) — teal/gold system.
+   ============================================================ */
+
+.cdetail-page {
+    color: var(--mgl-text);
+    background: var(--mgl-bg);
+}
+
+.cdetail-wrap {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+/* ---------- Hero ---------- */
+.cdetail-hero {
+    padding: 64px 0 56px;
+    background: linear-gradient(135deg, var(--mgl-dark), var(--mgl-darker));
+    color: #ffffff;
+    text-align: left;
+}
+
+.cdetail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: #c3d0d4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.cdetail-back:hover {
+    color: var(--mgl-gold-light);
+}
+
+.cdetail-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 7px 13px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(200, 134, 42, 0.18);
+    color: var(--mgl-gold-light);
+    border: 1px solid rgba(200, 134, 42, 0.4);
+}
+
+.cdetail-hero h1 {
+    max-width: 860px;
+    font-family: var(--mgl-serif);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.14;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.cdetail-hero .cdetail-subtitle {
+    max-width: 760px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #c3d0d4;
+    margin: 0 0 22px;
+}
+
+.cdetail-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cdetail-hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #eaf1f2;
+}
+
+/* ---------- Body layout ---------- */
+.cdetail-body {
+    padding: 60px 0 72px;
+    text-align: left;
+}
+
+.cdetail-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+    align-items: start;
+}
+
+/* ---------- Main content ---------- */
+.cdetail-figure {
+    margin: 0 0 28px;
+}
+
+.cdetail-figure img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--mgl-border);
+}
+
+.cdetail-block {
+    margin-bottom: 30px;
+}
+
+.cdetail-block h2 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cdetail-block p {
+    color: var(--mgl-soft);
+    line-height: 1.75;
+    margin: 0;
+}
+
+.cdetail-program {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.cdetail-program li {
+    position: relative;
+    padding: 14px 16px 14px 46px;
+    background: #ffffff;
+    border: 1px solid var(--mgl-border);
+    border-radius: 12px;
+    color: var(--mgl-text);
+    line-height: 1.5;
+}
+
+.cdetail-program li::before {
+    content: "✓";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(200, 134, 42, 0.15);
+    color: var(--mgl-brown);
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+/* ---------- Sidebar ---------- */
+.cdetail-aside {
+    position: sticky;
+    top: 24px;
+    background: #ffffff;
+    border: 1px solid var(--mgl-border);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+.cdetail-price {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.cdetail-price-label {
+    display: block;
+    color: var(--mgl-muted);
+    font-size: 0.86rem;
+    margin-bottom: 20px;
+}
+
+.cdetail-specs {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    border-top: 1px solid var(--mgl-border);
+}
+
+.cdetail-specs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--mgl-border);
+    font-size: 0.95rem;
+}
+
+.cdetail-specs li span:first-child {
+    color: var(--mgl-muted);
+}
+
+.cdetail-specs li span:last-child {
+    color: var(--mgl-dark);
+    font-weight: 700;
+    text-align: right;
+}
+
+.cdetail-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.cdetail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cdetail-btn-primary {
+    background: var(--mgl-gold);
+    color: var(--mgl-dark);
+}
+
+.cdetail-btn-primary:hover {
+    background: var(--mgl-gold-light);
+    color: var(--mgl-dark);
+    transform: translateY(-2px);
+}
+
+.cdetail-btn-outline {
+    background: transparent;
+    color: var(--mgl-dark);
+    border: 1px solid var(--mgl-border);
+}
+
+.cdetail-btn-outline:hover {
+    background: var(--mgl-cream);
+    color: var(--mgl-dark);
+}
+
+.cdetail-aside-note {
+    margin: 18px 0 0;
+    font-size: 0.85rem;
+    color: var(--mgl-muted);
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ---------- Not found / loading ---------- */
+.cdetail-status {
+    text-align: center;
+    padding: 90px 24px;
+}
+
+.cdetail-status h1 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    margin-bottom: 12px;
+}
+
+.cdetail-status p {
+    color: var(--mgl-muted);
+    margin-bottom: 22px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .cdetail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cdetail-aside {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .cdetail-hero {
+        padding: 48px 0 40px;
+    }
+
+    .cdetail-body {
+        padding: 44px 0 56px;
+    }
+}
