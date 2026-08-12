@@ -1,0 +1,343 @@
+/* ============================================================
+   Shared design for course-listing pages
+   (Safety, Professional, EIPASS) — teal/gold system.
+   ============================================================ */
+
+.clist-page {
+    color: var(--mgl-text);
+    background: var(--mgl-bg);
+}
+
+.clist-wrap {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+/* ---------- Hero ---------- */
+.clist-hero {
+    padding: 84px 0;
+    background: linear-gradient(135deg, var(--mgl-dark), var(--mgl-darker));
+    color: #ffffff;
+    text-align: left;
+}
+
+.clist-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(200, 134, 42, 0.18);
+    color: var(--mgl-gold-light);
+    border: 1px solid rgba(200, 134, 42, 0.4);
+}
+
+.clist-hero h1 {
+    max-width: 900px;
+    font-family: var(--mgl-serif);
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+    line-height: 1.13;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.clist-hero p {
+    max-width: 780px;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: #c3d0d4;
+    margin: 0;
+}
+
+.clist-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.clist-btn-primary,
+.clist-btn-secondary {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.clist-btn-primary {
+    background: var(--mgl-gold);
+    color: var(--mgl-dark);
+}
+
+.clist-btn-primary:hover {
+    background: var(--mgl-gold-light);
+    color: var(--mgl-dark);
+    transform: translateY(-2px);
+}
+
+.clist-btn-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.clist-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Body / heading ---------- */
+.clist-body {
+    padding: 76px 0;
+    text-align: left;
+}
+
+.clist-heading {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.clist-heading span {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(200, 134, 42, 0.12);
+    color: var(--mgl-brown);
+}
+
+.clist-heading h2 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.clist-heading p {
+    color: var(--mgl-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------- Grid + cards ---------- */
+.clist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 26px;
+}
+
+.clist-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--mgl-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.clist-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13);
+}
+
+.clist-card-media {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+    background: var(--mgl-cream-2);
+}
+
+/* Applied via onError when a course image is missing: shows the MGL logo
+   on a cream panel instead of a broken-image icon. */
+.clist-card-media--fallback {
+    object-fit: contain;
+    padding: 30px;
+    background: var(--mgl-cream-2);
+}
+
+.clist-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+}
+
+.clist-card-body h3 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-size: 1.22rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.clist-desc {
+    color: var(--mgl-soft);
+    font-size: 0.97rem;
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+.clist-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.clist-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--mgl-cream);
+    color: var(--mgl-soft);
+    border: 1px solid var(--mgl-border);
+}
+
+.clist-price {
+    color: var(--mgl-brown);
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin-bottom: 18px;
+}
+
+.clist-cta {
+    display: inline-block;
+    margin-top: auto;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--mgl-dark);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.clist-cta:hover {
+    background: var(--mgl-dark-2);
+    color: #ffffff;
+}
+
+/* ---------- Empty state ---------- */
+.clist-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 56px 24px;
+    background: #ffffff;
+    border: 1px dashed var(--mgl-border);
+    border-radius: 16px;
+}
+
+.clist-empty h3 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    margin-bottom: 10px;
+}
+
+.clist-empty p {
+    color: var(--mgl-muted);
+    margin: 0;
+}
+
+/* ---------- Downloads / notices (Professional) ---------- */
+.clist-downloads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 44px;
+}
+
+.clist-download-card {
+    background: var(--mgl-cream);
+    border: 1px solid var(--mgl-border);
+    border-radius: 14px;
+    padding: 22px 24px;
+}
+
+.clist-download-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mgl-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.clist-download-card a:hover {
+    color: var(--mgl-gold);
+}
+
+.clist-download-card .clist-download-date {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--mgl-muted);
+}
+
+/* ---------- Final CTA band ---------- */
+.clist-final {
+    padding: 72px 0;
+    background: var(--mgl-cream);
+    text-align: center;
+}
+
+.clist-final h2 {
+    font-family: var(--mgl-serif);
+    color: var(--mgl-dark);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.clist-final p {
+    max-width: 620px;
+    margin: 0 auto 26px;
+    color: var(--mgl-muted);
+    line-height: 1.7;
+}
+
+.clist-final .clist-btn-primary {
+    background: var(--mgl-dark);
+    color: #ffffff;
+}
+
+.clist-final .clist-btn-primary:hover {
+    background: var(--mgl-dark-2);
+    color: #ffffff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .clist-hero {
+        padding: 60px 0;
+    }
+
+    .clist-body {
+        padding: 54px 0;
+    }
+
+    .clist-final {
+        padding: 54px 0;
+    }
+}

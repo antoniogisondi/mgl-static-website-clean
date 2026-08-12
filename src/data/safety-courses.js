@@ -1,93 +1,73 @@
+// Corsi sicurezza sul lavoro (D.Lgs 81/08).
+// Le durate riportate seguono gli Accordi Stato-Regioni; i prezzi sono
+// indicativi ("Su richiesta") e vanno confermati in fase di preventivo.
 const safetyCourses = [
     {
-        title: "Corso Carrello",
-        slug: 'corso-carrello',
+        title: "Formazione Generale e Specifica Lavoratori",
+        slug: 'formazione-lavoratori',
         description:
-            "Certificazione informatica riconosciuta per concorsi, graduatorie e CV. Include 7 moduli: IT Fundamentals, Web Browsing, Web Collaboration, IT Security, Word, Excel, Presentation.",
-        image: "/images/eipass/7moduli.jpg",
-        price: "da €138",
-        modality: "Online",
-        duration: "200 ore",
+            "Corso obbligatorio per tutti i lavoratori (art. 37 D.Lgs 81/08). Formazione generale + specifica in base al livello di rischio dell'azienda (basso, medio, alto).",
+        image: "/img/formazione-lavoratori.jpg",
+        price: "Su richiesta",
+        modality: "In aula / Videoconferenza",
+        duration: "8 / 12 / 16 ore",
         link: "/contatti"
     },
-    // {
-    //     title: "EIPASS Standard (Accredia) DigComp 2.2",
-    //     slug: 'eipass-standard-digicomp-2.2',
-    //     description:
-    //         "Versione avanzata, certificata Accredia, adatta a contesti MIUR e convalidata secondo standard europei.",
-    //     image: "/images/eipass/standard.jpg",
-    //     price: "198 €",
-    //     modality: "Online",
-    //     duration: "–", // non sempre specificato
-    //     link: "/contatti"
-    // },
-    // {
-    //     title: "EIPASS LIM",
-    //     slug: 'eipass-lim',
-    //     description:
-    //         "Uso didattico della Lavagna Interattiva Multimediale, valido per formazione docenti.",
-    //     image: "/images/eipass/lim.jpg",
-    //     price: "da €138",
-    //     modality: "Online",
-    //     duration: "–",
-    //     link: "/contatti"
-    // },
-    // {
-    //     title: "EIPASS Personale ATA",
-    //     slug: 'eipass-personale-ata',
-    //     description:
-    //         "Certificazione specifica per personale amministrativo, tecnico e ausiliario ATA.",
-    //     image: "/images/eipass/ata.jpg",
-    //     price: "da €138",
-    //     modality: "Online",
-    //     duration: "–",
-    //     link: "/contatti"
-    // },
-    // {
-    //     title: "EIPASS CAD",
-    //     slug: 'eipass-cad',
-    //     description:
-    //         "Certificazione su disegno tecnico assistito CAD per professionisti e studenti.",
-    //     image: "/images/eipass/cad.jpg",
-    //     price: "da €138",
-    //     modality: "Online",
-    //     duration: "–",
-    //     link: "/contatti"
-    // },
-    // {
-    //     title: "EIPASS Cybercrimes",
-    //     slug: 'eipass-cybercrimes',
-    //     description:
-    //         "Corso su sicurezza informatica e tecniche di prevenzione di cybercrimini.",
-    //     image: "/images/eipass/cybercrimes.jpg",
-    //     price: "da €138",
-    //     modality: "Online",
-    //     duration: "–",
-    //     link: "/contatti"
-    // },
-    // {
-    //     title: "EIPASS Web",
-    //     slug: 'eipass-web',
-    //     description:
-    //         "Certificazione per competenze su sviluppo web e strumenti online.",
-    //     image: "/images/eipass/web.jpg",
-    //     price: "da €138",
-    //     modality: "Online",
-    //     duration: "–",
-    //     link: "/contatti"
-    // },
-    // {
-    //     title: "EIPASS IT Security",
-    //     slug: 'eipass-it-security',
-    //     description:
-    //         "Focalizzato su sicurezza ICT, privacy e protezione dati.",
-    //     image: "/images/eipass/itsecurity.jpg",
-    //     price: "da €138",
-    //     modality: "Online",
-    //     duration: "–",
-    //     link: "/contatti"
-    // }
+    {
+        title: "Addetto Antincendio",
+        slug: 'addetto-antincendio',
+        description:
+            "Formazione per gli addetti alla prevenzione incendi, lotta antincendio e gestione delle emergenze, secondo il livello di rischio dell'attività.",
+        image: "/img/antincendio.jpg",
+        price: "Su richiesta",
+        modality: "In aula",
+        duration: "4 / 8 ore",
+        link: "/contatti"
+    },
+    {
+        title: "Addetto Primo Soccorso",
+        slug: 'addetto-primo-soccorso',
+        description:
+            "Corso per gli addetti al primo soccorso aziendale (D.M. 388/03), con parte teorica e addestramento pratico su manovre e utilizzo dei presìdi.",
+        image: "/img/primo-soccorso.jpg",
+        price: "Su richiesta",
+        modality: "In aula",
+        duration: "12 / 16 ore",
+        link: "/contatti"
+    },
+    {
+        title: "RSPP / Datore di Lavoro",
+        slug: 'rspp-datore-di-lavoro',
+        description:
+            "Corso per il datore di lavoro che svolge direttamente i compiti di Responsabile del Servizio di Prevenzione e Protezione, in base al livello di rischio.",
+        image: "/img/rspp.jpg",
+        price: "Su richiesta",
+        modality: "In aula / Videoconferenza",
+        duration: "16 / 32 / 48 ore",
+        link: "/contatti"
+    },
+    {
+        title: "Formazione Preposti",
+        slug: 'formazione-preposti',
+        description:
+            "Formazione aggiuntiva per i preposti sui compiti di vigilanza e sulle responsabilità connesse al ruolo, in aggiornamento all'Accordo Stato-Regioni.",
+        image: "/img/elmetti.png",
+        price: "Su richiesta",
+        modality: "In aula / Videoconferenza",
+        duration: "8 ore",
+        link: "/contatti"
+    },
+    {
+        title: "Formazione Dirigenti",
+        slug: 'formazione-dirigenti',
+        description:
+            "Percorso formativo per i dirigenti su obblighi, organizzazione della sicurezza aziendale, gestione del rischio e vigilanza.",
+        image: "/img/architetto.png",
+        price: "Su richiesta",
+        modality: "In aula / Videoconferenza",
+        duration: "16 ore",
+        link: "/contatti"
+    }
 ];
 
 export default safetyCourses;
-

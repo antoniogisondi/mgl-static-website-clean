@@ -1,54 +1,96 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import safetyCourses from '../../data/safety-courses';
+import '../CoursesList.css';
 import './SafetyCourses.css';
-import { Link } from 'react-router-dom';
 
 function SafetyCourses() {
     return (
         <>
-        <Header />
-        <main className="safety-courses-page">
-            {/* Titolo e Introduzione */}
-            <div className="container text-center my-5">
-                <h1 className="mb-4">Corsi per la Sicurezza sul Lavoro</h1>
-                <p className="lead">
-                    Offriamo corsi di formazione dedicati alla sicurezza sul lavoro, conformi al D.Lgs 81/08, per garantire ambienti di lavoro sicuri e il rispetto delle normative.
-                </p>
-            </div>
-
-            {/* Elenco dei Corsi */}
-            <div className="container my-5">
-                <h2 className="text-center mb-4">I Nostri Corsi Principali</h2>
-                <div className="row">
-                {safetyCourses.map((c, idx) => (
-                    <div className="col-md-4 mb-4" key={idx}>
-                        <div className="card h-100">
-                            <img src={c.image} className="card-img-top" alt={c.title} />
-                            <div className="card-body d-flex flex-column">
-                            <h5 className="card-title">{c.title}</h5>
-                            <p className="card-text">{c.description}</p>
-                            <p><strong>Prezzo:</strong> {c.price}</p>
-                            <p><strong>Modalità:</strong> {c.modality}</p>
-                            <Link to={`/corsi-sicurezza/${c.slug}`} className="btn btn-primary mt-auto">Dettagli corso</Link>
-                            </div>
+            <Header />
+            <main className="clist-page safety-courses-page">
+                <section className="clist-hero">
+                    <div className="clist-wrap">
+                        <span className="clist-badge">Sicurezza sul lavoro</span>
+                        <h1>Corsi per la Sicurezza sul Lavoro</h1>
+                        <p>
+                            Percorsi di formazione conformi al D.Lgs 81/08 per lavoratori,
+                            preposti, dirigenti e datori di lavoro: garantiamo ambienti di
+                            lavoro sicuri e il pieno rispetto degli obblighi normativi.
+                        </p>
+                        <div className="clist-hero-actions">
+                            <Link to="/contatti" className="clist-btn-primary">
+                                Richiedi informazioni
+                            </Link>
+                            <Link to="/servizi" className="clist-btn-secondary">
+                                Vedi i servizi
+                            </Link>
                         </div>
                     </div>
-                ))}
-                </div>
-            </div>
+                </section>
 
-            {/* Contattaci */}
-            <div className="container my-5 text-center">
-            <h2 className="mb-4">Hai bisogno di ulteriori informazioni?</h2>
-            <p className="lead">Contattaci per scoprire quale corso è più adatto alle tue esigenze aziendali.</p>
-            <a href="/contatti" className="btn btn-outline-primary custom-btn">Contattaci</a>
-            </div>
-        </main>
-        <Footer />
+                <section className="clist-body">
+                    <div className="clist-wrap">
+                        <div className="clist-heading">
+                            <span>Formazione obbligatoria</span>
+                            <h2>I nostri corsi principali</h2>
+                            <p>
+                                Progettiamo ogni corso in base al settore, alle mansioni e al
+                                livello di rischio della tua azienda.
+                            </p>
+                        </div>
+
+                        <div className="clist-grid">
+                            {safetyCourses.map((c) => (
+                                <article className="clist-card" key={c.slug}>
+                                    <img
+                                        className="clist-card-media"
+                                        src={c.image}
+                                        alt={c.title}
+                                        onError={(e) => {
+                                            if (!e.target.dataset.fallback) {
+                                                e.target.dataset.fallback = '1';
+                                                e.target.src = '/img/mgl-consulting-logo.png';
+                                                e.target.classList.add('clist-card-media--fallback');
+                                            }
+                                        }}
+                                    />
+                                    <div className="clist-card-body">
+                                        <h3>{c.title}</h3>
+                                        <p className="clist-desc">{c.description}</p>
+                                        <div className="clist-meta">
+                                            {c.modality && <span className="clist-chip">🎓 {c.modality}</span>}
+                                            {c.duration && <span className="clist-chip">⏱️ {c.duration}</span>}
+                                        </div>
+                                        {c.price && <p className="clist-price">{c.price}</p>}
+                                        <Link to={`/corsi-sicurezza/${c.slug}`} className="clist-cta">
+                                            Dettagli corso
+                                        </Link>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="clist-final">
+                    <div className="clist-wrap">
+                        <h2>Hai bisogno di ulteriori informazioni?</h2>
+                        <p>
+                            Contattaci per scoprire quale corso è più adatto alle esigenze
+                            della tua azienda e ricevere un preventivo personalizzato.
+                        </p>
+                        <Link to="/contatti" className="clist-btn-primary">
+                            Contattaci
+                        </Link>
+                    </div>
+                </section>
+            </main>
+            <Footer />
         </>
     );
-    }
+}
 
-    export default SafetyCourses;
+export default SafetyCourses;
